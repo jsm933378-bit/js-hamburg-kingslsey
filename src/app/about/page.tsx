@@ -7,13 +7,13 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "About us",
-  description: `The Moretti-Hale family still runs ${diner.name} out of the old Riverton depot.`,
+  description: `Family-owned diner at ${diner.name} Kingsley. The South Airport recipes, now on Main Street.`,
 };
 
 export default function AboutPage() {
   return (
     <div>
-      <section className="border-b border-primary/20 bg-black/35">
+      <section className="border-b border-primary/20 bg-black/45">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <p className="font-mono text-xs uppercase tracking-[0.28em] text-ember">
             About the crew
@@ -28,7 +28,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="space-y-5 text-base leading-relaxed text-cream/90">
+        <div className="space-y-5 rounded-md border border-primary/20 bg-black/55 p-6 text-base leading-relaxed text-cream/90 backdrop-blur-[2px] sm:p-8">
           {family.story.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -43,19 +43,13 @@ export default function AboutPage() {
           </Link>
         </div>
 
-        <ol className="relative space-y-0 border-l-2 border-primary/50 pl-6">
-          {family.timeline.map((stop, index) => (
-            <li key={stop.year} className="relative pb-10 last:pb-0">
+        <ol className="relative space-y-0 rounded-md border border-primary/20 bg-black/55 py-6 pr-6 pl-8 backdrop-blur-[2px] sm:py-8 sm:pr-8 sm:pl-10">
+          {family.timeline.map((stop) => (
+            <li key={stop.year} className="relative border-l-2 border-primary/50 pb-10 pl-6 last:pb-0">
               <span
                 aria-hidden="true"
-                className="absolute -left-[31px] top-1 size-4 rounded-full border-2 border-primary bg-black"
+                className="absolute -left-[9px] top-1 size-4 rounded-full border-2 border-primary bg-black"
               />
-              {index < family.timeline.length - 1 ? (
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[25px] top-6 h-[calc(100%-8px)] w-px bg-transparent"
-                />
-              ) : null}
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-ember">
                 {stop.year}
               </p>
@@ -73,7 +67,7 @@ export default function AboutPage() {
       <section className="border-t border-primary/20 bg-black/40">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <h2 className="font-heading text-4xl tracking-[0.12em] text-cream sm:text-5xl">
-            WHO IS ON THE LINE
+            WHAT WE STAND ON
           </h2>
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
             {family.crew.map((person) => (

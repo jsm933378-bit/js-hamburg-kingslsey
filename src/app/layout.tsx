@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bebas_Neue, IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
 
 import { HazardStripe } from "@/components/hazard-stripe";
+import { LocomotiveBackdrop } from "@/components/locomotive-backdrop";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { diner } from "@/lib/diner";
@@ -27,11 +28,11 @@ const ticket = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${diner.name} · Family diner`,
-    template: `%s · ${diner.name}`,
+    default: `${diner.name} Kingsley`,
+    template: `%s · ${diner.name} Kingsley`,
   },
   description:
-    "A locomotive-themed family diner. Breakfast all day, smash burgers, and pie by the slice. Black coffee. Orange lights.",
+    "Family-owned diner on Main Street in Kingsley, Michigan. Breakfast, burgers, and coffee. Wednesday through Sunday.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`dark ${display.variable} ${body.variable} ${ticket.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <LocomotiveBackdrop />
         <HazardStripe />
         <SiteHeader />
         <main className="flex flex-1 flex-col">{children}</main>

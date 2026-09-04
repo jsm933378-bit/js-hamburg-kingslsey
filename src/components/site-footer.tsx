@@ -8,7 +8,7 @@ export function SiteFooter() {
   return (
     <footer className="mt-auto">
       <HazardStripe />
-      <div className="bg-black">
+      <div className="bg-black/90">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
           <div>
             <div className="mb-3 flex items-center gap-2 text-primary">
@@ -18,8 +18,8 @@ export function SiteFooter() {
               </p>
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-              A family diner in the old Riverton depot. Black coffee, orange
-              lights, and a skillet that has not retired since {diner.established}.
+              {diner.tagline}. Black coffee, orange lights, and a burger that
+              earned the name on the door.
             </p>
           </div>
 
@@ -28,12 +28,19 @@ export function SiteFooter() {
               FIND US
             </h2>
             <p className="mt-3 font-mono text-sm text-cream">
-              {diner.address.street}
-              <br />
-              {diner.address.city}, {diner.address.state} {diner.address.zip}
+              <a
+                className="hover:text-primary"
+                href={diner.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {diner.address.street}
+                <br />
+                {diner.address.city}, {diner.address.state} {diner.address.zip}
+              </a>
             </p>
             <p className="mt-3 font-mono text-sm">
-              <a className="text-ember hover:underline" href={`tel:${diner.phone}`}>
+              <a className="text-ember hover:underline" href={`tel:${diner.phoneTel}`}>
                 {diner.phone}
               </a>
             </p>
@@ -56,8 +63,7 @@ export function SiteFooter() {
 
         <div className="border-t border-primary/20 px-4 py-4 text-center font-mono text-xs text-muted-foreground sm:px-6">
           <p>
-            © {new Date().getFullYear()} {diner.name}. Sample diner copy — swap in
-            your real name, hours, and recipes.{" "}
+            © {new Date().getFullYear()} {diner.name} Kingsley.{" "}
             <Link href="/menu" className="text-primary hover:underline">
               See the menu
             </Link>

@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 import { DepartureBoard } from "@/components/departure-board";
-import { LocomotiveHero } from "@/components/locomotive-mark";
 import { buttonVariants } from "@/components/ui/button";
 import { diner, featuredPlates } from "@/lib/diner";
 import { cn } from "@/lib/utils";
@@ -9,20 +8,20 @@ import { cn } from "@/lib/utils";
 export default function HomePage() {
   return (
     <div>
-      <section className="relative overflow-hidden">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
-          <div>
+      <section className="relative min-h-[min(78vh,760px)] overflow-hidden">
+        <div className="mx-auto flex min-h-[min(78vh,760px)] max-w-6xl items-center px-4 py-16 sm:px-6">
+          <div className="max-w-xl">
             <p className="font-mono text-xs uppercase tracking-[0.28em] text-ember">
-              Est. {diner.established} · Riverton depot
+              {diner.address.city} · Est. {diner.established}
             </p>
             <h1 className="mt-3 font-heading text-6xl leading-[0.9] tracking-[0.06em] text-cream sm:text-7xl lg:text-8xl">
               ALL ABOARD
               <span className="block text-primary">FOR BREAKFAST</span>
             </h1>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
-              {diner.name} is a family diner with locomotive blood. Black
-              background, orange lights, bottomless coffee, and a skillet that
-              still hits like the 8:15.
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-cream/85">
+              {diner.name} Kingsley is a family diner on Main Street. Burgers
+              that earned the name, breakfast that starts early, and a
+              locomotive on the tracks behind every plate.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
@@ -38,23 +37,22 @@ export default function HomePage() {
                 href="/about"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
-                  "h-12 rounded-sm border-primary/50 px-6 font-heading text-lg tracking-[0.16em] text-cream"
+                  "h-12 rounded-sm border-primary/50 bg-black/35 px-6 font-heading text-lg tracking-[0.16em] text-cream"
                 )}
               >
                 MEET THE FAMILY
               </Link>
             </div>
           </div>
-          <LocomotiveHero className="drop-shadow-[0_0_40px_oklch(0.65_0.2_48/0.35)]" />
         </div>
       </section>
 
-      <section className="border-y border-primary/20 bg-black/40">
+      <section className="border-y border-primary/20 bg-black/72 backdrop-blur-[2px]">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.24em] text-ember">
-                Tonight’s lineup
+                On the grill
               </p>
               <h2 className="mt-1 font-heading text-4xl tracking-[0.12em] text-cream sm:text-5xl">
                 WHAT PEOPLE ORDER TWICE
@@ -71,7 +69,7 @@ export default function HomePage() {
             {featuredPlates.map((plate) => (
               <li
                 key={plate.name}
-                className="flex flex-col border border-primary/30 bg-card p-5"
+                className="flex flex-col border border-primary/30 bg-card/90 p-5"
               >
                 <span className="w-fit border border-primary/50 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-primary">
                   {plate.badge}
@@ -90,18 +88,18 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:items-center">
-        <div>
+        <div className="rounded-md border border-primary/20 bg-black/60 p-6 backdrop-blur-[2px] sm:p-8">
           <p className="font-mono text-xs uppercase tracking-[0.24em] text-ember">
             Still a family shop
           </p>
           <h2 className="mt-2 font-heading text-4xl tracking-[0.1em] text-cream sm:text-5xl">
-            THREE GENERATIONS
-            <span className="block text-primary">ONE DEPOT</span>
+            MAIN STREET
+            <span className="block text-primary">KINGSLEY</span>
           </h2>
           <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">
-            Hank ran the flat-top. Rosa ran the room. Their people still do.
-            The ticket window is now the pie case. The whistle on the wall
-            still works.
+            Same recipes as the South Airport diner. Same owners. A hometown
+            stop at {diner.address.street} for breakfast, burgers, and a second
+            cup.
           </p>
           <Link
             href="/about"

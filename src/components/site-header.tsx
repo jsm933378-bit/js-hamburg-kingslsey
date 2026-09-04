@@ -27,12 +27,17 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-primary/30 bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-primary/30 bg-black/70 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5 text-primary">
-          <LocomotiveMark className="size-9" />
-          <span className="font-heading text-xl leading-none tracking-[0.14em] text-cream sm:text-2xl">
-            {diner.name.toUpperCase()}
+        <Link href="/" className="flex min-w-0 items-center gap-2.5 text-primary">
+          <LocomotiveMark className="size-9 shrink-0" />
+          <span className="flex min-w-0 flex-col leading-none">
+            <span className="font-heading text-xl tracking-[0.12em] text-cream sm:text-2xl">
+              {diner.name.toUpperCase()}
+            </span>
+            <span className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.28em] text-ember">
+              {diner.address.city}
+            </span>
           </span>
         </Link>
 

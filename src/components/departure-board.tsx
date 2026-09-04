@@ -26,13 +26,19 @@ export function DepartureBoard() {
             className="grid grid-cols-[1fr_auto] items-center gap-4 px-4 py-3 font-mono text-sm sm:text-base"
           >
             <span className="text-cream">{row.days}</span>
-            <span className="text-ember">{row.time}</span>
+            <span
+              className={
+                row.time === "Closed" ? "text-muted-foreground" : "text-ember"
+              }
+            >
+              {row.time}
+            </span>
           </div>
         ))}
       </div>
       <p className="border-t border-primary/20 px-4 py-3 font-mono text-xs text-muted-foreground">
-        Kitchen last call is 30 minutes before close. Call {diner.phone} for
-        holiday hours.
+        Closed Monday and Tuesday. Call {diner.phone} before you make the trip
+        on a holiday.
       </p>
     </section>
   );

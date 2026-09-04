@@ -1,22 +1,23 @@
 export const diner = {
-  name: "The Whistle Stop",
-  shortName: "Whistle Stop",
-  tagline: "Family diner at the end of the line",
-  established: 1974,
-  phone: "(555) 014-1974",
-  email: "hello@whistlestopdiner.example",
+  name: "J&S Hamburg",
+  shortName: "J&S",
+  tagline: "Family diner on Main Street, Kingsley",
+  established: 1978,
+  phone: "(231) 263-8500",
+  phoneTel: "+12312638500",
+  mapsUrl: "https://maps.google.com/?q=413+W+Main+St+Kingsley+MI+49649",
   address: {
-    street: "918 Depot Lane",
-    city: "Riverton",
-    state: "OH",
-    zip: "44266",
+    street: "413 W Main St",
+    city: "Kingsley",
+    state: "MI",
+    zip: "49649",
   },
 } as const;
 
 export const hours: { days: string; time: string; daysOfWeek: number[] }[] = [
-  { days: "Monday – Thursday", time: "6:30 AM – 8:00 PM", daysOfWeek: [1, 2, 3, 4] },
-  { days: "Friday – Saturday", time: "6:30 AM – 9:00 PM", daysOfWeek: [5, 6] },
-  { days: "Sunday", time: "7:00 AM – 3:00 PM", daysOfWeek: [0] },
+  { days: "Wednesday – Friday", time: "7:00 AM – 3:00 PM", daysOfWeek: [3, 4, 5] },
+  { days: "Saturday – Sunday", time: "8:00 AM – 3:00 PM", daysOfWeek: [6, 0] },
+  { days: "Monday – Tuesday", time: "Closed", daysOfWeek: [1, 2] },
 ];
 
 export function getTodayHours() {
@@ -38,9 +39,9 @@ export const featuredPlates = [
     badge: "House favorite",
   },
   {
-    name: "Rosa’s Chocolate Cream Pie",
+    name: "Chocolate Cream Pie",
     price: "$5.50",
-    blurb: "The same recipe from the first week we opened. One slice never lasts.",
+    blurb: "A cold slice after a hot burger. One never lasts long on Main Street.",
     badge: "Save room",
   },
 ] as const;
@@ -165,7 +166,7 @@ export const menu: MenuCategory[] = [
       {
         name: "Meatloaf Plate",
         price: "$14.50",
-        description: "Rosa’s Tuesday loaf, any day of the week. Mash and green beans.",
+        description: "House meatloaf, mashed potatoes, gravy, and green beans.",
       },
       {
         name: "Coal Car Chili Bowl",
@@ -191,7 +192,7 @@ export const menu: MenuCategory[] = [
     label: "Pie & Sweets",
     items: [
       {
-        name: "Rosa’s Chocolate Cream Pie",
+        name: "Chocolate Cream Pie",
         price: "$5.50",
         description: "Deep chocolate, whipped cream, chocolate shavings.",
         tags: ["Don’t skip this"],
@@ -247,55 +248,55 @@ export const menu: MenuCategory[] = [
 ];
 
 export const family = {
-  headline: "Three generations. One depot. Same skillet.",
+  headline: "A Kingsley diner with Traverse City roots.",
   intro:
-    "Hank Moretti spent thirty years in the cab of a steam switcher before he hung up his gloves. Rosa wanted a place where railroad families could sit down to a real breakfast. They bought the old Riverton depot, kept the original ticket window, and opened the doors on a Thursday in March of 1974.",
+    "J&S Hamburg Kingsley is a family-owned diner at 413 W Main Street. We carry the same recipes that have kept the South Airport J&S busy in Traverse City since 1978 — burgers, breakfast, and a cup that does not quit.",
   story: [
-    "The first week we served coffee in mismatched mugs and pie on whatever plates the church basement could spare. People still came. They came after the night shift. They came with kids in pajamas. They came because the hash browns were honest and somebody remembered their name.",
-    "Hank ran the flat-top. Rosa ran the room. Their daughter Gina took the register at sixteen and never really left. Today Gina’s kids work Saturday mornings, and the same skillet still lives on the left burner.",
-    "We are not a theme restaurant. The trains were our life, so the diner looks like the place we came from: black iron, safety orange, a whistle on the wall that still works. Come hungry. Stay for a second cup.",
+    "Jason and Tiffany McQueer took the keys to J&S Hamburg South Airport in 2014 and kept it a small-town diner: honest plates, regulars by name, and a grill that starts early.",
+    "Kingsley asked for a place like that on Main Street. In 2025 we opened this second location so you do not have to drive into town for the same breakfast, the same burger, and the same welcome.",
+    "When we are not on the line, we pack meals for Project Feed the Kids, the nonprofit the family started so no kid around here has to go without lunch. Come hungry. Stay for a second cup.",
   ],
   timeline: [
     {
-      year: "1974",
-      title: "Doors open",
+      year: "1978",
+      title: "The J&S line starts",
       detail:
-        "Hank and Rosa buy the boarded-up Riverton depot and serve the first Caboose Skillet.",
+        "The South Airport diner in Traverse City begins the recipes we still cook today.",
     },
     {
-      year: "1989",
-      title: "Gina takes the keys",
+      year: "2014",
+      title: "Family takes the keys",
       detail:
-        "The second generation steps in. The ticket window becomes the pie case. Nothing else changes on purpose.",
+        "Jason and Tiffany McQueer buy J&S Hamburg South and keep it family-run.",
     },
     {
-      year: "2008",
-      title: "The third shift",
+      year: "2020",
+      title: "Project Feed the Kids",
       detail:
-        "Grandkids start on Saturday mornings. Junior engineers still get a paper hat.",
+        "The family starts packing meals so kids in Kingsley and around the region eat, even when school is out.",
     },
     {
-      year: "Today",
-      title: "Same line",
+      year: "2025",
+      title: "Kingsley opens",
       detail:
-        "Breakfast all day, pie by the slice, coffee that does not quit. We are still a family diner.",
+        "413 W Main Street. Same quality, hometown hours, a locomotive on the wall and a burger on the grill.",
     },
   ],
   crew: [
     {
-      name: "Gina Moretti-Hale",
-      role: "Owner & morning grill",
-      note: "Hank and Rosa’s daughter. Knows your order if you have been twice.",
+      name: "Family owned",
+      role: "Jason & Tiffany McQueer",
+      note: "The same owners as the South Airport diner. Small town cooking, no shortcuts.",
     },
     {
-      name: "Tommy Hale",
-      role: "Evenings & the burger press",
-      note: "Married in. Stays late. Guards the Iron Horse recipe.",
+      name: "Kingsley",
+      role: "413 W Main Street",
+      note: "Breakfast and burgers on Main Street, Wednesday through Sunday.",
     },
     {
-      name: "Nina Hale",
-      role: "Weekend pies",
-      note: "Rosa’s chocolate cream, still by hand, still no shortcuts.",
+      name: "Feed the Kids",
+      role: "The other shift",
+      note: "Project Feed the Kids packs meals for local children. The diner and the mission run together.",
     },
   ],
 } as const;

@@ -33,7 +33,7 @@ export function MenuBoard() {
 
   return (
     <div>
-      <div className="sticky top-16 z-30 -mx-4 mb-10 border-y border-primary/25 bg-background/90 px-4 py-4 backdrop-blur-md sm:mx-0 sm:rounded-lg sm:border sm:px-5">
+      <div className="sticky top-16 z-30 -mx-4 mb-10 border-y border-primary/25 bg-black/85 px-4 py-4 backdrop-blur-md sm:mx-0 sm:rounded-lg sm:border sm:px-5">
         <label className="sr-only" htmlFor="menu-search">
           Search the menu
         </label>
@@ -42,7 +42,7 @@ export function MenuBoard() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search skillets, pie, coffee…"
-          className="mb-3 h-11 w-full rounded-md border border-primary/30 bg-black px-3 font-mono text-sm text-cream placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none"
+          className="mb-3 h-11 w-full rounded-md border border-primary/30 bg-black/80 px-3 font-mono text-sm text-cream placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none"
         />
         <div className="flex flex-wrap gap-2">
           <FilterChip
@@ -101,7 +101,7 @@ export function MenuBoard() {
                 {section.items.map((item) => (
                   <li
                     key={item.name}
-                    className="rounded-md border border-primary/25 bg-card/80 px-4 py-4 shadow-[inset_0_0_0_1px_oklch(0.7_0.2_48/0.06)]"
+                    className="rounded-md border border-primary/25 bg-black/70 px-4 py-4 shadow-[inset_0_0_0_1px_oklch(0.7_0.2_48/0.06)]"
                   >
                     <div className="flex items-baseline justify-between gap-4">
                       <h3 className="font-heading text-xl tracking-[0.08em] text-cream">

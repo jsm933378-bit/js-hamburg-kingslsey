@@ -1,8 +1,6 @@
-# The Whistle Stop
+# J&S Hamburg Kingsley
 
-A locomotive-themed website for a small family diner. Black background, safety orange, brass highlights. Home, menu, and about pages.
-
-This first slice uses sample diner copy (name, hours, menu, family story) so the site is previewable right away. Swap the content in `src/lib/diner.ts` when you have the real details.
+Locomotive-themed website for the family diner at 413 W Main Street in Kingsley, Michigan. Black background, safety orange, and a smoking steam engine on the tracks behind the pages.
 
 ## Run locally
 
@@ -15,9 +13,11 @@ Open [http://localhost:43147](http://localhost:43147).
 
 ## Pages
 
-- `/` — depot hero, featured plates, hours board
-- `/menu` — searchable, filterable diner menu
-- `/about` — family story, timeline, crew
+- `/` — hero over the locomotive, featured plates, hours
+- `/menu` — searchable diner menu
+- `/about` — Kingsley story, timeline, family
+
+Hours, address, and phone live in `src/lib/diner.ts`. Menu items there are still sample plates until the real board is provided.
 
 ## Stack
 
