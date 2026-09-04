@@ -1,5 +1,6 @@
 export const diner = {
   name: "J&S Hamburg",
+  fullName: "J&S Hamburg Kingsley",
   shortName: "J&S",
   tagline: "Family diner on Main Street, Kingsley",
   established: 1978,

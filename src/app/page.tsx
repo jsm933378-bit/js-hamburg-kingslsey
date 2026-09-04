@@ -8,16 +8,22 @@ import { cn } from "@/lib/utils";
 export default function HomePage() {
   return (
     <div>
-      <section className="relative min-h-[min(78vh,760px)] overflow-hidden">
-        <div className="mx-auto flex min-h-[min(78vh,760px)] max-w-6xl items-center px-4 py-16 sm:px-6">
+      <section className="relative overflow-hidden">
+        <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-10">
+          <h1 className="font-heading text-[clamp(3.25rem,11vw,9.5rem)] leading-[0.82] tracking-[0.04em] text-cream">
+            {diner.name.toUpperCase()}
+            <span className="block text-primary">KINGSLEY</span>
+          </h1>
+        </div>
+        <div className="mx-auto flex max-w-6xl items-end px-4 pt-8 pb-16 sm:px-6 sm:pt-10 sm:pb-20">
           <div className="max-w-xl">
             <p className="font-mono text-xs uppercase tracking-[0.28em] text-ember">
               {diner.address.city} · Est. {diner.established}
             </p>
-            <h1 className="mt-3 font-heading text-6xl leading-[0.9] tracking-[0.06em] text-cream sm:text-7xl lg:text-8xl">
+            <p className="mt-3 font-heading text-4xl leading-[0.9] tracking-[0.06em] text-cream sm:text-5xl lg:text-6xl">
               ALL ABOARD
               <span className="block text-primary">FOR BREAKFAST</span>
-            </h1>
+            </p>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-cream/85">
               {diner.name} Kingsley is a family diner on Main Street. Burgers
               that earned the name, breakfast that starts early, and a
