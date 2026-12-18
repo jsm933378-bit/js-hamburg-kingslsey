@@ -14,7 +14,7 @@ Open [http://localhost:43147](http://localhost:43147).
 ## Pages
 
 - `/` — hero over the locomotive, featured plates, hours
-- `/menu` — searchable Kingsley board (Rev. 8/2025 breakfast and lunch) with printed-menu photos
+- `/menu` — searchable Kingsley board, grouped breakfast / grill / sweets
 - `/visit` — hours, map, phone, and online ordering
 - `/about` — Kingsley story, timeline, family
 

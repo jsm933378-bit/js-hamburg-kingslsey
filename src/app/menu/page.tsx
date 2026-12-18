@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
 import { MenuBoard } from "@/components/menu-board";
@@ -22,9 +21,9 @@ export default function MenuPage() {
         THE BOARD
       </h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-cream/80">
-        Both sides of Tiffany’s Kingsley menu — breakfast anytime, then
-        burgers, sandwiches, and shakes. Prices match the printed board.
-        Wednesday through Friday 7 to 3, Saturday and Sunday 8 to 3.
+        Breakfast anytime we are open, then burgers, sandwiches, and shakes.
+        Read it like the paper menu: breakfast first, the grill second, sweets
+        at the bottom.
       </p>
       <p className="mt-3 max-w-2xl font-mono text-xs text-muted-foreground">
         {menuFeeNote}
@@ -53,29 +52,6 @@ export default function MenuPage() {
       </div>
       <div className="mt-10">
         <MenuBoard />
-      </div>
-      <div className="mt-16 grid gap-8 lg:grid-cols-2">
-        {diner.printedMenus.map((sheet) => (
-          <figure
-            key={sheet.src}
-            className="overflow-hidden rounded-md border border-primary/30 bg-black/70"
-          >
-            <figcaption className="border-b border-primary/20 px-4 py-3 font-mono text-xs uppercase tracking-[0.18em] text-ember">
-              Printed board · {sheet.label} · {menuRevision}
-            </figcaption>
-            <a href={sheet.src} target="_blank" rel="noopener noreferrer">
-              <Image
-                src={sheet.src}
-                alt={`Printed ${diner.fullName} ${sheet.label} menu, ${menuRevision}`}
-                width={sheet.width}
-                height={sheet.height}
-                className="mx-auto h-auto w-full bg-cream object-contain"
-                sizes="(max-width: 1024px) 100vw, 32rem"
-                quality={85}
-              />
-            </a>
-          </figure>
-        ))}
       </div>
     </div>
   );

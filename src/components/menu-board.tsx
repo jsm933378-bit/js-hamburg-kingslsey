@@ -1,34 +1,40 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState } from "react";
 
-import { menu, type MenuCategoryId } from "@/lib/diner";
+import { menu, menuGroups, type MenuGroupId } from "@/lib/diner";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 const allId = "all" as const;
 
-type FilterId = typeof allId | MenuCategoryId;
+type FilterId = typeof allId | MenuGroupId;
 
 export function MenuBoard() {
   const [filter, setFilter] = useState<FilterId>(allId);
   const [query, setQuery] = useState("");
 
-  const sections = useMemo(() => {
+  const groups = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return menu
-      .filter((section) => filter === allId || section.id === filter)
-      .map((section) => ({
-        ...section,
-        items: q
-          ? section.items.filter(
-              (item) =>
-                item.name.toLowerCase().includes(q) ||
-                item.description.toLowerCase().includes(q)
-            )
-          : section.items,
+    return menuGroups
+      .filter((group) => filter === allId || group.id === filter)
+      .map((group) => ({
+        ...group,
+        sections: menu
+          .filter((section) => section.group === group.id)
+          .map((section) => ({
+            ...section,
+            items: q
+              ? section.items.filter(
+                  (item) =>
+                    item.name.toLowerCase().includes(q) ||
+                    item.description.toLowerCase().includes(q)
+                )
+              : section.items,
+          }))
+          .filter((section) => section.items.length > 0),
       }))
-      .filter((section) => section.items.length > 0);
+      .filter((group) => group.sections.length > 0);
   }, [filter, query]);
 
   return (
@@ -49,22 +55,22 @@ export function MenuBoard() {
             active={filter === allId}
             onClick={() => setFilter(allId)}
           >
-            All aboard
+            Whole board
           </FilterChip>
-          {menu.map((section) => (
+          {menuGroups.map((group) => (
             <FilterChip
-              key={section.id}
-              active={filter === section.id}
-              onClick={() => setFilter(section.id)}
+              key={group.id}
+              active={filter === group.id}
+              onClick={() => setFilter(group.id)}
             >
-              {section.label}
+              {group.label}
             </FilterChip>
           ))}
         </div>
       </div>
 
-      {sections.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-primary/40 bg-card/60 px-6 py-16 text-center">
+      {groups.length === 0 ? (
+        <div className="rounded-lg border border-dashed border-primary/40 bg-black/55 px-6 py-16 text-center">
           <p className="font-heading text-3xl tracking-[0.12em] text-primary">
             NOTHING ON THIS TRACK
           </p>
@@ -83,53 +89,65 @@ export function MenuBoard() {
           </Button>
         </div>
       ) : (
-        <div className="space-y-14">
-          {sections.map((section) => (
-            <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
-              <div className="mb-5 flex flex-col gap-1 border-l-4 border-primary pl-4">
-                <h2
-                  id={`${section.id}-title`}
-                  className="font-heading text-3xl tracking-[0.14em] text-cream sm:text-4xl"
-                >
-                  {section.label.toUpperCase()}
+        <div className="space-y-16">
+          {groups.map((group) => (
+            <div key={group.id}>
+              <header className="mb-8 border-b border-primary/35 pb-4">
+                <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-ember">
+                  {group.kicker}
+                </p>
+                <h2 className="mt-1 font-heading text-5xl tracking-[0.08em] text-cream sm:text-6xl">
+                  {group.label.toUpperCase()}
                 </h2>
-                {section.note ? (
-                  <p className="text-sm text-muted-foreground">{section.note}</p>
-                ) : null}
-              </div>
-              <ul className="grid gap-3 md:grid-cols-2">
-                {section.items.map((item) => (
-                  <li
-                    key={item.name}
-                    className="rounded-md border border-primary/25 bg-black/70 px-4 py-4 shadow-[inset_0_0_0_1px_oklch(0.7_0.2_48/0.06)]"
+              </header>
+              <div className="space-y-12">
+                {group.sections.map((section) => (
+                  <section
+                    key={section.id}
+                    id={section.id}
+                    aria-labelledby={`${section.id}-title`}
                   >
-                    <div className="flex items-baseline justify-between gap-4">
-                      <h3 className="font-heading text-xl tracking-[0.08em] text-cream">
-                        {item.name}
+                    <div className="mb-4">
+                      <h3
+                        id={`${section.id}-title`}
+                        className="font-heading text-2xl tracking-[0.16em] text-primary sm:text-3xl"
+                      >
+                        {section.label.toUpperCase()}
                       </h3>
-                      <span className="shrink-0 font-mono text-ember">
-                        {item.price}
-                      </span>
+                      {section.note ? (
+                        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                          {section.note}
+                        </p>
+                      ) : null}
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {item.description}
-                    </p>
-                    {item.tags?.length ? (
-                      <ul className="mt-3 flex flex-wrap gap-2">
-                        {item.tags.map((tag) => (
-                          <li
-                            key={tag}
-                            className="border border-primary/40 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-primary"
-                          >
-                            {tag}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </li>
+                    <ul className="columns-1 gap-x-12 sm:columns-2">
+                      {section.items.map((item) => (
+                        <li
+                          key={item.name}
+                          className="mb-4 break-inside-avoid"
+                        >
+                          <div className="flex items-baseline gap-2">
+                            <span className="font-heading text-xl tracking-[0.06em] text-cream">
+                              {item.name}
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              className="min-w-4 flex-1 border-b border-dotted border-primary/40"
+                            />
+                            <span className="shrink-0 font-mono text-sm text-ember">
+                              {item.price}
+                            </span>
+                          </div>
+                          <p className="mt-1 max-w-md text-[0.95rem] leading-relaxed text-muted-foreground">
+                            {item.description}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
                 ))}
-              </ul>
-            </section>
+              </div>
+            </div>
           ))}
         </div>
       )}
@@ -144,7 +162,7 @@ function FilterChip({
 }: {
   active: boolean;
   onClick: () => void;
-  children: ReactNode;
+  children: string;
 }) {
   return (
     <Button
@@ -157,7 +175,7 @@ function FilterChip({
         !active && "border-primary/40 text-cream"
       )}
     >
-      {children}
+      {children.toUpperCase()}
     </Button>
   );
 }

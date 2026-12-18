@@ -12,20 +12,6 @@ export const diner = {
     "https://maps.google.com/maps?q=413+W+Main+St+Kingsley+MI+49649&output=embed",
   orderUrl: "https://jshamburgkingsley.kwickmenu.com/",
   southAirportUrl: "https://jshamburgsouth.com/",
-  printedMenus: [
-    {
-      src: "/images/kingsley-breakfast-menu.jpg",
-      label: "Breakfast",
-      width: 1294,
-      height: 2000,
-    },
-    {
-      src: "/images/kingsley-lunch-menu.jpg",
-      label: "Burgers & sandwiches",
-      width: 5712,
-      height: 4284,
-    },
-  ],
   address: {
     street: "413 W Main St",
     city: "Kingsley",
@@ -78,16 +64,42 @@ export const featuredPlates = [
   },
 ] as const;
 
+export type MenuGroupId = "breakfast" | "grill" | "sip";
+
+export const menuGroups: {
+  id: MenuGroupId;
+  label: string;
+  kicker: string;
+}[] = [
+  {
+    id: "breakfast",
+    label: "Breakfast anytime",
+    kicker: "From the skillet",
+  },
+  {
+    id: "grill",
+    label: "Burgers & sandwiches",
+    kicker: "Hand-pattied daily",
+  },
+  {
+    id: "sip",
+    label: "Sweets & drinks",
+    kicker: "Save room",
+  },
+];
+
 export type MenuCategoryId =
   | "omelets"
   | "platters"
   | "hash"
   | "pancakes"
+  | "breakfast-sides"
   | "appetizers"
   | "soups"
   | "sandwiches"
-  | "burgers"
-  | "sides"
+  | "classics"
+  | "specialty"
+  | "baskets"
   | "treats"
   | "drinks";
 
@@ -100,6 +112,7 @@ export type MenuItem = {
 
 export type MenuCategory = {
   id: MenuCategoryId;
+  group: MenuGroupId;
   label: string;
   note?: string;
   items: MenuItem[];
@@ -108,8 +121,9 @@ export type MenuCategory = {
 export const menu: MenuCategory[] = [
   {
     id: "omelets",
+    group: "breakfast",
     label: "Omelets",
-    note: "Breakfast anytime. Served with toast. Substitute a pancake for $1.",
+    note: "Served with toast. Pancake instead of toast $1. Cheese omelet $11 to start; veggies $1, meats $2, potato or cheese $1, chili $2.",
     items: [
       {
         name: "Western",
@@ -175,44 +189,15 @@ export const menu: MenuCategory[] = [
       {
         name: "Cheese Omelet",
         price: "$11",
-        description: "Build your own from here. Add-ons below.",
-      },
-      {
-        name: "Extra veggie",
-        price: "$1",
-        description: "Mushrooms, onions, tomatoes, green peppers, or spinach. Each.",
-        tags: ["Add-on"],
-      },
-      {
-        name: "Extra breakfast meat",
-        price: "$2",
-        description: "Ham, bacon, or sausage. Each.",
-        tags: ["Add-on"],
-      },
-      {
-        name: "Extra potato",
-        price: "$1",
-        description: "Hash browns or American fries.",
-        tags: ["Add-on"],
-      },
-      {
-        name: "Extra cheese",
-        price: "$1",
-        description: "American, Swiss, pepper jack, cheddar, or feta.",
-        tags: ["Add-on"],
-      },
-      {
-        name: "Chili",
-        price: "$2",
-        description: "A scoop of chili on an omelet.",
-        tags: ["Add-on"],
+        description: "Build your own from here. Add-ons in the note above.",
       },
     ],
   },
   {
     id: "platters",
+    group: "breakfast",
     label: "Platters",
-    note: "Breakfast anytime. Choice of potato on the platters that list it.",
+    note: "Choice of potato on the platters that list it.",
     items: [
       {
         name: "Hungry Man",
@@ -283,6 +268,7 @@ export const menu: MenuCategory[] = [
   },
   {
     id: "hash",
+    group: "breakfast",
     label: "Hash specials",
     note: "Not from a can. Corned beef hash is homemade fresh daily, baked, and served with homemade American fries.",
     items: [
@@ -313,6 +299,7 @@ export const menu: MenuCategory[] = [
   },
   {
     id: "pancakes",
+    group: "breakfast",
     label: "Pancakes & more",
     items: [
       {
@@ -359,8 +346,9 @@ export const menu: MenuCategory[] = [
     ],
   },
   {
-    id: "sides",
-    label: "Ala carte",
+    id: "breakfast-sides",
+    group: "breakfast",
+    label: "Breakfast ala carte",
     items: [
       {
         name: "2 Eggs and Toast",
@@ -402,45 +390,11 @@ export const menu: MenuCategory[] = [
         price: "$6",
         description: "A bowl of oatmeal.",
       },
-      {
-        name: "Coleslaw",
-        price: "$2",
-        description: "A side of slaw.",
-      },
-      {
-        name: "Apple Sauce",
-        price: "$2",
-        description: "A side of apple sauce.",
-      },
-      {
-        name: "Waffle Fries",
-        price: "$4",
-        description: "A side of waffle fries.",
-      },
-      {
-        name: "House Fries",
-        price: "$3",
-        description: "A side of house fries.",
-      },
-      {
-        name: "Onion Chips",
-        price: "$5",
-        description: "A side of onion chips.",
-      },
-      {
-        name: "Chicken Strips",
-        price: "$13",
-        description: "Four breaded breast fillets with fries.",
-      },
-      {
-        name: "Coney Dogs",
-        price: "$12",
-        description: "Two Detroit-style coneys with fries.",
-      },
     ],
   },
   {
     id: "appetizers",
+    group: "grill",
     label: "Appetizers",
     items: [
       {
@@ -479,6 +433,7 @@ export const menu: MenuCategory[] = [
   },
   {
     id: "soups",
+    group: "grill",
     label: "Soup & salads",
     note: "Ask your server about the homemade soup of the day.",
     items: [
@@ -502,6 +457,7 @@ export const menu: MenuCategory[] = [
   },
   {
     id: "sandwiches",
+    group: "grill",
     label: "Sandwiches",
     note: "Add waffle fries, tots, or onion chips for $2. Make any sandwich a wrap.",
     items: [
@@ -583,14 +539,15 @@ export const menu: MenuCategory[] = [
     ],
   },
   {
-    id: "burgers",
-    label: "Burgers",
-    note: "Fresh hand-pattied daily. Classic burgers come with chips and a pickle spear. Add waffle fries, tots, or onion chips for $2. Make it a basket with house fries and slaw for $3.",
+    id: "classics",
+    group: "grill",
+    label: "Classic burgers",
+    note: "Fresh hand-pattied daily. Served with chips and a pickle spear. Deluxe: lettuce, tomato, and mayo. Add waffle fries, tots, or onion chips $2. Basket with house fries and slaw $3. Toppers and cheese $1 each.",
     items: [
       {
         name: "1/4 lb Single",
         price: "$10",
-        description: "Quarter-pound burger with chips and a pickle. Deluxe: lettuce, tomato, and mayo.",
+        description: "Quarter-pound burger with chips and a pickle.",
       },
       {
         name: "1/4 lb Double",
@@ -602,61 +559,103 @@ export const menu: MenuCategory[] = [
         price: "$11",
         description: "Two smash patties, the Kingsley way.",
       },
+    ],
+  },
+  {
+    id: "specialty",
+    group: "grill",
+    label: "Specialty 1/3 lb burgers",
+    note: "Hand-pattied, served with fries.",
+    items: [
       {
         name: "Bronco",
         price: "$16",
         description:
-          "1/3 lb, bacon, pepper jack, haystack onions, homemade BBQ. Served with fries.",
+          "Bacon, pepper jack, haystack onions, homemade BBQ.",
         tags: ["House"],
       },
       {
         name: "Cowboy",
         price: "$16",
         description:
-          "1/3 lb, grilled mushrooms, fried onions, bacon, pepper jack, homemade BBQ. Served with fries.",
+          "Grilled mushrooms, fried onions, bacon, pepper jack, homemade BBQ.",
         tags: ["House"],
       },
       {
         name: "Fire House",
         price: "$14",
-        description:
-          "1/3 lb, jalapeños, pepper jack, and zesty mayo. Served with fries.",
+        description: "Jalapeños, pepper jack, and zesty mayo.",
       },
       {
         name: "Breakfast Burger",
         price: "$15",
         description:
-          "1/3 lb, bacon, American cheese, fried egg, hash browns, and mayo. Served with fries.",
+          "Bacon, American cheese, fried egg, hash browns, and mayo.",
       },
       {
         name: "Conductor",
         price: "$14",
         description:
-          "1/3 lb, American cheese, bacon, ketchup, mustard, pickles, and onion. Served with fries.",
+          "American cheese, bacon, ketchup, mustard, pickles, and onion.",
         tags: ["House"],
       },
       {
         name: "Olive",
         price: "$14",
-        description: "1/3 lb, olives, Swiss cheese, and mayo. Served with fries.",
+        description: "Olives, Swiss cheese, and mayo.",
       },
       {
         name: "Patty Melt",
         price: "$13",
-        description:
-          "Swiss cheese and fried onions on homemade rye bread.",
+        description: "Swiss cheese and fried onions on homemade rye bread.",
+      },
+    ],
+  },
+  {
+    id: "baskets",
+    group: "grill",
+    label: "Baskets & sides",
+    items: [
+      {
+        name: "Chicken Strips",
+        price: "$13",
+        description: "Four breaded breast fillets with fries.",
       },
       {
-        name: "Burger toppers",
-        price: "$1",
-        description:
-          "Each: fried onion, mushrooms, jalapeños, olives, or bacon. Cheese: American, cheddar, pepper jack, or Swiss.",
-        tags: ["Add-on"],
+        name: "Coney Dogs",
+        price: "$12",
+        description: "Two Detroit-style coneys with fries.",
+      },
+      {
+        name: "Coleslaw",
+        price: "$2",
+        description: "A side of slaw.",
+      },
+      {
+        name: "Apple Sauce",
+        price: "$2",
+        description: "A side of apple sauce.",
+      },
+      {
+        name: "Waffle Fries",
+        price: "$4",
+        description: "A side of waffle fries.",
+      },
+      {
+        name: "House Fries",
+        price: "$3",
+        description: "A side of house fries.",
+      },
+      {
+        name: "Onion Chips",
+        price: "$5",
+        description: "A side of onion chips.",
       },
     ],
   },
   {
     id: "treats",
+    group: "sip",
     label: "Tasty treats",
     note: "Ask for the ice cream and coffee menu too.",
     items: [
@@ -686,6 +685,7 @@ export const menu: MenuCategory[] = [
   },
   {
     id: "drinks",
+    group: "sip",
     label: "Beverages",
     items: [
       {
@@ -694,63 +694,24 @@ export const menu: MenuCategory[] = [
         description: "A cup that does not quit.",
       },
       {
-        name: "Hot Tea",
+        name: "Hot or iced tea",
         price: "$3",
-        description: "Hot tea.",
+        description: "Hot tea, fresh brewed iced tea, sweet tea, or raspberry iced tea.",
       },
       {
-        name: "Fresh Brewed Ice Tea",
+        name: "Lemonade & mixers",
         price: "$3",
-        description: "Fresh brewed iced tea.",
+        description:
+          "Lemonade, cherry, strawberry, or raspberry lemonade. Shirley Temple or Arnold Palmer.",
       },
       {
-        name: "Sweet Tea",
-        price: "$3",
-        description: "Sweet iced tea.",
-      },
-      {
-        name: "Raspberry Ice Tea",
-        price: "$3",
-        description: "Raspberry iced tea.",
-      },
-      {
-        name: "Lemonade",
-        price: "$3",
-        description: "Classic lemonade.",
-      },
-      {
-        name: "Cherry Lemonade",
-        price: "$3",
-        description: "Cherry lemonade.",
-      },
-      {
-        name: "Strawberry Lemonade",
-        price: "$3",
-        description: "Strawberry lemonade.",
-      },
-      {
-        name: "Raspberry Lemonade",
-        price: "$3",
-        description: "Raspberry lemonade.",
-      },
-      {
-        name: "Shirley Temple",
-        price: "$3",
-        description: "A Shirley Temple.",
-      },
-      {
-        name: "Arnold Palmer",
-        price: "$3",
-        description: "Iced tea and lemonade.",
-      },
-      {
-        name: "Soft Drink",
+        name: "Soft drink",
         price: "$3",
         description:
           "Pepsi, Diet Pepsi, Mug Root Beer, Starry, Mtn. Dew, Dr. Pepper, Orange Crush, or Cherry Pepsi.",
       },
       {
-        name: "Juice or Milk",
+        name: "Juice or milk",
         price: "$3 / $4",
         description:
           "Apple, orange, tomato, milk, or chocolate milk. Small $3, large $4.",
