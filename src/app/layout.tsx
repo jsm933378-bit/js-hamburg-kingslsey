@@ -27,12 +27,16 @@ const ticket = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.jshamburg-kingsley.com"),
   title: {
     default: `${diner.name} Kingsley`,
     template: `%s · ${diner.name} Kingsley`,
   },
   description:
     "Family-owned diner on Main Street in Kingsley, Michigan. Breakfast anytime, burgers, homemade pancakes, and coffee. Wednesday through Sunday at 413 W Main St.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export default function RootLayout({
