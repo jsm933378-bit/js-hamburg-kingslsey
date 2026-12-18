@@ -51,10 +51,10 @@ export default function MenuPage() {
           HOURS &amp; MAP
         </Link>
       </div>
-      <div className="mx-auto mt-10 max-w-3xl">
-        <SpecialsSign />
+      <div className="mt-8">
+        <SpecialsSign compact />
       </div>
-      <div className="mt-12">
+      <div className="mt-10">
         <MenuBoard />
       </div>
     </div>

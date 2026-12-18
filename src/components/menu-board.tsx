@@ -39,7 +39,7 @@ export function MenuBoard() {
 
   return (
     <div>
-      <div className="sticky top-16 z-30 -mx-4 mb-10 border-y border-primary/25 bg-black/85 px-4 py-4 backdrop-blur-md sm:mx-0 sm:rounded-lg sm:border sm:px-5">
+      <div className="mb-8 border-y border-primary/25 bg-black/88 px-3 py-3 backdrop-blur-md md:sticky md:top-16 md:z-30 md:-mx-0 md:rounded-lg md:border md:px-5">
         <label className="sr-only" htmlFor="menu-search">
           Search the menu
         </label>
@@ -120,25 +120,25 @@ export function MenuBoard() {
                         </p>
                       ) : null}
                     </div>
-                    <ul className="columns-1 gap-x-12 sm:columns-2">
+                    <ul className="grid gap-x-10 gap-y-4 md:grid-cols-2">
                       {section.items.map((item) => (
                         <li
                           key={item.name}
-                          className="mb-4 break-inside-avoid"
+                          className="rounded-sm bg-black/70 px-3 py-2.5"
                         >
                           <div className="flex items-baseline gap-2">
-                            <span className="font-heading text-xl tracking-[0.06em] text-cream">
+                            <span className="shrink-0 font-heading text-xl tracking-[0.06em] text-cream">
                               {item.name}
                             </span>
                             <span
                               aria-hidden="true"
-                              className="min-w-4 flex-1 border-b border-dotted border-primary/40"
+                              className="menu-leader h-3 min-w-6 flex-1 self-center"
                             />
                             <span className="shrink-0 font-mono text-sm text-ember">
                               {item.price}
                             </span>
                           </div>
-                          <p className="mt-1 max-w-md text-[0.95rem] leading-relaxed text-muted-foreground">
+                          <p className="mt-1 text-[0.95rem] leading-relaxed text-cream/70">
                             {item.description}
                           </p>
                         </li>

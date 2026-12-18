@@ -217,3 +217,14 @@
     opacity: 1;
   }
 }
+
+.menu-leader {
+  background-image: radial-gradient(
+    circle,
+    oklch(0.78 0.19 55 / 0.85) 1px,
+    transparent 1.4px
+  );
+  background-position: 0 0.55em;
+  background-repeat: repeat-x;
+  background-size: 6px 4px;
+}

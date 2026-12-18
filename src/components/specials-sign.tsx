@@ -14,7 +14,35 @@ function Bulbs({ count, start }: { count: number; start: number }) {
   );
 }
 
-export function SpecialsSign() {
+export function SpecialsSign({ compact = false }: { compact?: boolean }) {
+  if (compact) {
+    return (
+      <aside
+        aria-label="Daily specials"
+        className="overflow-hidden rounded-md border-2 border-primary bg-black"
+      >
+        <div className="bg-primary/90 px-2 py-1">
+          <Bulbs count={16} start={0} />
+        </div>
+        <div className="flex flex-col items-center gap-1 px-4 py-3 text-center sm:flex-row sm:justify-between sm:text-left">
+          <p className="font-heading text-2xl tracking-[0.12em] text-primary">
+            DAILY SPECIALS
+          </p>
+          <p className="text-sm text-cream/85">
+            Come inside or{" "}
+            <a
+              href={`tel:${diner.phoneTel}`}
+              className="font-mono text-ember hover:underline"
+            >
+              call {diner.phone}
+            </a>{" "}
+            to see what&apos;s on.
+          </p>
+        </div>
+      </aside>
+    );
+  }
+
   return (
     <aside
       aria-label="Daily specials"
