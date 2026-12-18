@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: `%s · ${diner.name} Kingsley`,
   },
   description:
-    "Family-owned diner on Main Street in Kingsley, Michigan. Breakfast, burgers, homemade pancakes, and coffee. Wednesday through Sunday at 413 W Main St.",
+    "Family-owned diner on Main Street in Kingsley, Michigan. Breakfast anytime: omelets, homemade pancakes, hash, and coffee. Wednesday through Sunday at 413 W Main St.",
 };
 
 export default function RootLayout({

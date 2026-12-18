@@ -25,8 +25,8 @@ export default function HomePage() {
               <span className="block text-primary">FOR BREAKFAST</span>
             </p>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-cream/85">
-              {diner.name} Kingsley is a family diner on Main Street. Burgers
-              that earned the name, breakfast that starts early, and a
+              {diner.name} Kingsley is a family diner on Main Street. Breakfast
+              anytime we are open — omelets, homemade pancakes, hash — and a
               locomotive on the tracks behind every plate.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -104,8 +104,8 @@ export default function HomePage() {
           </h2>
           <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">
             Same recipes as the South Airport diner. Same owners. A hometown
-            stop at {diner.address.street} for breakfast, burgers, and a second
-            cup.
+            stop at {diner.address.street} for omelets, pancakes, hash, and a
+            second cup.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link

@@ -24,7 +24,7 @@ export default function VisitPage() {
             <span className="block text-primary">KINGSLEY</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Breakfast and burgers Wednesday through Sunday. Closed Monday and
+            Breakfast anytime Wednesday through Sunday. Closed Monday and
             Tuesday. Drive-through when you are rolling through town, or pull
             in and sit down.
           </p>

@@ -18,7 +18,7 @@ export function SiteFooter() {
               </p>
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-              {diner.tagline}. Black coffee, orange lights, and a burger that
+              {diner.tagline}. Black coffee, orange lights, and breakfast that
               earned the name on the door.
             </p>
           </div>

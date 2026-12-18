@@ -14,7 +14,7 @@ Open [http://localhost:43147](http://localhost:43147).
 ## Pages
 
 - `/` — hero over the locomotive, featured plates, hours
-- `/menu` — searchable diner menu (South Airport favorites + Kingsley ala carte prices)
+- `/menu` — searchable Kingsley breakfast board (Rev. 8/2025) with printed-menu photo
 - `/visit` — hours, map, phone, and online ordering
 - `/about` — Kingsley story, timeline, family
 

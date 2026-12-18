@@ -12,6 +12,7 @@ export const diner = {
     "https://maps.google.com/maps?q=413+W+Main+St+Kingsley+MI+49649&output=embed",
   orderUrl: "https://jshamburgkingsley.kwickmenu.com/",
   southAirportUrl: "https://jshamburgsouth.com/",
+  printedMenuSrc: "/images/kingsley-breakfast-menu.jpg",
   address: {
     street: "413 W Main St",
     city: "Kingsley",
@@ -39,34 +40,38 @@ export function getTodayHours() {
   return hours.find((row) => row.daysOfWeek.includes(today)) ?? hours[0];
 }
 
+export const menuRevision = "Rev. 8/2025";
+export const menuFeeNote =
+  "4% fee on all non-cash transactions. Ask your server about items cooked to order or served raw.";
+
 export const featuredPlates = [
   {
-    name: "Homemade Pancakes",
-    price: "Ask",
-    blurb: "The cakes people drive over for. Stack them, or swap toast on a platter.",
-    badge: "Famous",
+    name: "Kingsley Platter",
+    price: "$14",
+    blurb: "Three eggs, choice of potato, two breakfast meats, and toast. The hometown plate.",
+    badge: "House",
   },
   {
-    name: "Bronco Burger",
-    price: "Ask",
-    blurb: "Hand-pattied 1/3 lb, bacon, pepper jack, haystack onions, homemade BBQ.",
-    badge: "House burger",
-  },
-  {
-    name: "Country Fried Steak",
-    price: "Ask",
-    blurb: "Hand-battered steak, sausage gravy, two eggs, potato, and toast. All day.",
+    name: "Southern Omelet",
+    price: "$15",
+    blurb: "American fries, sausage, mushrooms, and American cheese, smothered in sausage gravy.",
     badge: "All day",
+  },
+  {
+    name: "2 Homemade Cakes",
+    price: "$5",
+    blurb: "The cakes people drive over for. Blueberry and chocolate chip stacks too.",
+    badge: "Famous",
   },
 ] as const;
 
 export type MenuCategoryId =
-  | "breakfast"
   | "omelets"
-  | "burgers"
-  | "sandwiches"
+  | "platters"
+  | "hash"
+  | "pancakes"
   | "sides"
-  | "sweets";
+  | "drinks";
 
 export type MenuItem = {
   name: string;
@@ -84,318 +89,260 @@ export type MenuCategory = {
 
 export const menu: MenuCategory[] = [
   {
-    id: "breakfast",
-    label: "Breakfast platters",
-    note: "Breakfast anytime while we are open. Same South Airport favorites, cooked on Main Street.",
-    items: [
-      {
-        name: "South Airport",
-        price: "Ask",
-        description:
-          "Two eggs, choice of potato, bacon, sausage, or ham, and toast.",
-        tags: ["Classic"],
-      },
-      {
-        name: "Traverse City",
-        price: "Ask",
-        description:
-          "Three eggs, choice of potato, two breakfast meats, and toast.",
-      },
-      {
-        name: "Hungry Man",
-        price: "Ask",
-        description:
-          "Three eggs, two bacon, two sausage, a thick slice of ham, potato, and toast.",
-        tags: ["Big"],
-      },
-      {
-        name: "Country Fried Steak",
-        price: "Ask",
-        description:
-          "Two eggs, homemade country fried steak under sausage gravy, potato, and toast.",
-      },
-      {
-        name: "Biscuits & Gravy",
-        price: "Ask",
-        description:
-          "Fresh biscuits smothered in sausage gravy, served with two eggs.",
-      },
-      {
-        name: "Stuffed Biscuits & Gravy",
-        price: "Ask",
-        description:
-          "Two biscuits stuffed with hash browns, eggs, and American cheese, then the gravy.",
-      },
-      {
-        name: "2, 2, 2 & 2",
-        price: "Ask",
-        description: "Two eggs, two pancakes, two bacon, two sausage.",
-      },
-      {
-        name: "Steak & Eggs",
-        price: "Ask",
-        description: "8 oz sirloin, two eggs, choice of potato, and toast.",
-      },
-      {
-        name: "Western Hash Browns",
-        price: "Ask",
-        description:
-          "Two eggs over hash browns with peppers, onions, tomatoes, mushrooms, cheddar, and ham or sausage.",
-      },
-      {
-        name: "Eggs Fitzgerald",
-        price: "Ask",
-        description:
-          "Basted eggs and corned beef on an open English muffin, sausage gravy, horseradish, green onions.",
-      },
-      {
-        name: "Breakfast Burrito",
-        price: "Ask",
-        description:
-          "Egg, sausage, onion, green pepper, and cheddar in a flour tortilla.",
-      },
-      {
-        name: "Breakfast Sandwich",
-        price: "Ask",
-        description: "Sausage, egg, and cheese. Single or double.",
-      },
-      {
-        name: "Classic Corned Beef Hash",
-        price: "Ask",
-        description:
-          "Homemade hash mixed with American fries, two eggs, and toast. Not from a can.",
-        tags: ["Scratch"],
-      },
-      {
-        name: "Border Corned Beef Hash",
-        price: "Ask",
-        description: "Hash topped with salsa and pepper jack, two eggs, toast.",
-      },
-      {
-        name: "Irish Corned Beef Hash",
-        price: "Ask",
-        description: "Hash topped with Swiss, two eggs, and toast.",
-      },
-      {
-        name: "American Hash",
-        price: "Ask",
-        description:
-          "Fresh ground beef, onion, and mushrooms, American cheese, two eggs, toast.",
-      },
-    ],
-  },
-  {
     id: "omelets",
     label: "Omelets",
-    note: "Served with toast or a pancake. Build-your-own extras: veggies $1, meats $2, potato or cheese $1.",
+    note: "Breakfast anytime. Served with toast. Substitute a pancake for $1.",
     items: [
       {
+        name: "Western",
+        price: "$14",
+        description: "Ham, green peppers, onions, mushrooms, and American cheese.",
+        tags: ["House"],
+      },
+      {
         name: "Farmers",
-        price: "Ask",
+        price: "$14",
         description:
           "American fries, sausage, tomatoes, mushrooms, and American cheese.",
       },
       {
-        name: "Southern",
-        price: "Ask",
+        name: "Ultimate",
+        price: "$17",
         description:
-          "American fries, sausage, mushrooms, American cheese, smothered in sausage gravy.",
-      },
-      {
-        name: "Western",
-        price: "Ask",
-        description:
-          "Ham, green peppers, onions, mushrooms, and American cheese.",
+          "Six-egg omelet: farmers and western combo with a blend of cheese.",
+        tags: ["Six egg"],
       },
       {
         name: "Denver",
-        price: "Ask",
+        price: "$14",
         description:
           "Bacon, green peppers, onions, mushrooms, and American cheese.",
       },
       {
         name: "German",
-        price: "Ask",
+        price: "$14",
         description:
           "Sausage, hash browns, green onions, sour cream, and American cheese.",
       },
       {
         name: "Bacon Cheese Burger",
-        price: "Ask",
+        price: "$15",
+        description: "Bacon, ground beef, hash brown, and American cheese.",
+      },
+      {
+        name: "Southern",
+        price: "$15",
         description:
-          "Bacon, ground beef, hash brown, and American cheese, folded into an omelet.",
-      },
-      {
-        name: "Mediterranean",
-        price: "Ask",
-        description: "Bacon, tomatoes, spinach, and feta.",
-      },
-      {
-        name: "Veggie",
-        price: "Ask",
-        description:
-          "Onions, green pepper, tomato, spinach, and mushroom.",
-        tags: ["No meat"],
-      },
-      {
-        name: "Ultimate",
-        price: "Ask",
-        description: "Six-egg omelet: farmers and western combo with a blend of cheese.",
-        tags: ["Six egg"],
-      },
-      {
-        name: "Mega Meat",
-        price: "Ask",
-        description:
-          "Six eggs, ham, bacon, sausage, hash browns, American, Swiss, and cheddar.",
-        tags: ["Six egg"],
-      },
-    ],
-  },
-  {
-    id: "burgers",
-    label: "Burgers",
-    note: "Specialty 1/3 lb hand-pattied burgers, served with fries. Fresh patties daily.",
-    items: [
-      {
-        name: "Bronco",
-        price: "Ask",
-        description:
-          "Bacon, pepper jack, haystack onions, and homemade BBQ sauce.",
+          "American fries, sausage, mushrooms, and American cheese, smothered in sausage gravy.",
         tags: ["House"],
       },
       {
-        name: "Cowboy",
-        price: "Ask",
+        name: "Mega Meat",
+        price: "$17",
         description:
-          "Grilled mushrooms, fried onions, bacon, pepper jack, homemade BBQ.",
+          "Six-egg omelet, ham, bacon, sausage, hash browns, American, Swiss, and cheddar.",
+        tags: ["Six egg"],
       },
       {
-        name: "BOB",
-        price: "Ask",
-        description:
-          "Bacon, American cheese, fried egg, hash browns, and mayo.",
+        name: "Mediterranean",
+        price: "$14",
+        description: "Bacon, tomatoes, spinach, and feta cheese.",
       },
       {
-        name: "Popper",
-        price: "Ask",
-        description:
-          "Jalapeño and cream cheese with homemade sriracha strawberry jam sauce.",
+        name: "Veggie",
+        price: "$13",
+        description: "Onions, green pepper, tomato, spinach, and mushroom.",
+        tags: ["No meat"],
       },
       {
-        name: "Fire House",
-        price: "Ask",
-        description: "Jalapeños, pepper jack, and zesty mayo.",
+        name: "Cheese Omelet",
+        price: "$11",
+        description: "Build your own from here. Add-ons below.",
       },
       {
-        name: "BLT Burger",
-        price: "Ask",
-        description: "Bacon, lettuce, tomato, and mayo on a burger.",
+        name: "Extra veggie",
+        price: "$1",
+        description: "Mushrooms, onions, tomatoes, green peppers, or spinach. Each.",
+        tags: ["Add-on"],
       },
       {
-        name: "Pilot",
-        price: "Ask",
-        description: "American cheese, bacon, ketchup, mustard, pickle, and onion.",
+        name: "Extra breakfast meat",
+        price: "$2",
+        description: "Ham, bacon, or sausage. Each.",
+        tags: ["Add-on"],
       },
       {
-        name: "Blue",
-        price: "Ask",
-        description: "Bacon, bleu cheese, lettuce, tomato, and mayo.",
+        name: "Extra potato",
+        price: "$1",
+        description: "Hash browns or American fries.",
+        tags: ["Add-on"],
       },
       {
-        name: "Olive",
-        price: "Ask",
-        description: "Olives, Swiss cheese, and mayo.",
+        name: "Extra cheese",
+        price: "$1",
+        description: "American, Swiss, pepper jack, cheddar, or feta.",
+        tags: ["Add-on"],
       },
       {
-        name: "Patty Melt",
-        price: "Ask",
-        description: "Swiss cheese and fried onions on homemade rye.",
-      },
-      {
-        name: "1/4 lb Single or Double",
-        price: "Ask",
-        description:
-          "Classic diner burger with chips and a pickle. Make it deluxe with lettuce, tomato, and mayo.",
+        name: "Chili",
+        price: "$2",
+        description: "A scoop of chili on an omelet.",
+        tags: ["Add-on"],
       },
     ],
   },
   {
-    id: "sandwiches",
-    label: "Sandwiches & platters",
-    note: "Most sandwiches come with fries or chips. Make any sandwich a wrap. All-you-can-eat beer-battered fish is market price.",
+    id: "platters",
+    label: "Platters",
+    note: "Breakfast anytime. Choice of potato on the platters that list it.",
     items: [
       {
-        name: "Crispy Chicken",
-        price: "Ask",
+        name: "Hungry Man",
+        price: "$16",
         description:
-          "Crispy chicken breast, cheddar, lettuce, tomato, and mayo on a bun, with fries.",
+          "Three eggs, two bacon strips, two sausage links, a thick slice of ham, choice of potato, and toast.",
+        tags: ["House"],
       },
       {
-        name: "Reuben",
-        price: "Ask",
+        name: "Kingsley",
+        price: "$14",
         description:
-          "Corned beef, Swiss, sauerkraut, and thousand island on rye, with fries.",
+          "Three eggs, choice of potato, choice of two breakfast meats, and toast.",
+        tags: ["House"],
       },
       {
-        name: "The Boss",
-        price: "Ask",
+        name: "Main Street",
+        price: "$12",
         description:
-          "Corned beef, turkey, American, Swiss, lettuce, pickles, and fire-house sauce on a grilled bun.",
+          "Two eggs, choice of potato, choice of bacon, sausage, or ham, and toast.",
       },
       {
-        name: "Philly Steak",
-        price: "Ask",
+        name: "Stuffed Biscuits & Gravy",
+        price: "$15",
         description:
-          "Rib steak, green peppers, onions, and Swiss on a sub, with fries.",
+          "Two homemade biscuits stuffed with hash browns, eggs, and American cheese, smothered in sausage gravy.",
+        tags: ["House"],
       },
       {
-        name: "Pulled Pork",
-        price: "Ask",
+        name: "Biscuits & Gravy",
+        price: "$12",
         description:
-          "Slow-cooked pork, homemade barbecue, haystack onions, with fries.",
+          "Homemade freshly baked biscuits smothered in sausage gravy, served with two eggs.",
       },
       {
-        name: "Beer Battered Fish Sandwich",
-        price: "Ask",
+        name: "Breakfast Burrito",
+        price: "$12",
         description:
-          "Famous beer-battered fish, tartar, lettuce, and tomato on a grilled bun.",
+          "Egg, sausage, onion, green pepper, and cheddar cheese wrapped in a flour tortilla.",
       },
       {
-        name: "Club",
-        price: "Ask",
+        name: "Breakfast Sandwich",
+        price: "$6 / $7",
         description:
-          "Turkey, bacon, ham, Swiss, American, lettuce, tomato, and mayo on toasted homemade white.",
+          "Sausage, egg, and cheese on an English muffin. Single $6, double $7.",
       },
       {
-        name: "The Boss Lady",
-        price: "Ask",
-        description: "BLT on wheat with a fried egg, served with fries.",
-      },
-      {
-        name: "Hot Turkey or Roast Beef",
-        price: "Ask",
-        description: "On Texas toast, topped with gravy.",
-      },
-      {
-        name: "Home Style Meat Loaf",
-        price: "Ask",
+        name: "Country Fried Steak",
+        price: "$15",
         description:
-          "Old-fashioned homemade, with coleslaw and mashed potatoes or house fries.",
+          "Two eggs, homemade country fried steak topped with sausage gravy, choice of potato, and toast.",
+        tags: ["House"],
       },
       {
-        name: "Beer Battered Fish",
-        price: "Ask",
+        name: "Loaded Breakfast Tots",
+        price: "$10",
         description:
-          "Two-piece or three-piece. All you can eat at market price, with fries and slaw.",
-        tags: ["Market"],
+          "Tater tots smothered in sausage gravy, topped with bacon and green onion.",
+      },
+      {
+        name: "Western Hash Browns",
+        price: "$14",
+        description:
+          "Two eggs, hash browns, grilled green peppers, onions, tomatoes, mushrooms, cheddar cheese, choice of ham or sausage.",
+        tags: ["House"],
+      },
+    ],
+  },
+  {
+    id: "hash",
+    label: "Hash specials",
+    note: "Not from a can. Corned beef hash is homemade fresh daily, baked, and served with homemade American fries.",
+    items: [
+      {
+        name: "Classic Corned Beef Hash",
+        price: "$14",
+        description: "Mixed with American fries, served with two eggs and toast.",
+      },
+      {
+        name: "Border Corned Beef Hash",
+        price: "$14",
+        description:
+          "Topped with salsa and pepper jack cheese, two eggs, and toast.",
+      },
+      {
+        name: "Irish Corned Beef Hash",
+        price: "$14",
+        description: "Topped with Swiss cheese, two eggs, and toast.",
+      },
+      {
+        name: "American Hash",
+        price: "$14",
+        description:
+          "Fresh ground beef, onion, and mushrooms, topped with American cheese, two eggs, and toast.",
+        tags: ["House"],
+      },
+    ],
+  },
+  {
+    id: "pancakes",
+    label: "Pancakes & more",
+    items: [
+      {
+        name: "2 Homemade Cakes",
+        price: "$5",
+        description: "Two homemade pancakes.",
+        tags: ["Famous"],
+      },
+      {
+        name: "1 Homemade Cake",
+        price: "$3",
+        description: "One homemade pancake.",
+      },
+      {
+        name: "2 Blueberry Cakes",
+        price: "$7",
+        description: "Two blueberry pancakes.",
+      },
+      {
+        name: "2 Chocolate Chip Cakes",
+        price: "$7",
+        description: "Two chocolate chip pancakes.",
+      },
+      {
+        name: "French Toast",
+        price: "$7",
+        description: "Classic French toast.",
+      },
+      {
+        name: "Cinnamon Roll French Toast",
+        price: "$9",
+        description: "Cinnamon roll, griddled as French toast.",
+      },
+      {
+        name: "Grilled Cinnamon Roll",
+        price: "$5",
+        description: "A cinnamon roll, grilled.",
+      },
+      {
+        name: "Side of Olds Maple Syrup",
+        price: "$2",
+        description: "Real maple on the side.",
       },
     ],
   },
   {
     id: "sides",
-    label: "Ala carte & sides",
-    note: "Kingsley window prices for the breakfast extras. Other sides, ask the grill.",
+    label: "Ala carte",
     items: [
       {
         name: "2 Eggs and Toast",
@@ -413,74 +360,102 @@ export const menu: MenuCategory[] = [
         description: "Homemade hash, ala carte.",
       },
       {
-        name: "Toast, Fries, or Hash Browns",
+        name: "Toast",
         price: "$3",
-        description: "The usual sides.",
+        description: "A side of toast.",
+      },
+      {
+        name: "American Fries",
+        price: "$3",
+        description: "Homemade American fries.",
+      },
+      {
+        name: "Hash Browns",
+        price: "$3",
+        description: "A side of hash browns.",
+      },
+      {
+        name: "English Muffin",
+        price: "$3",
+        description: "Toasted English muffin.",
       },
       {
         name: "Oatmeal",
         price: "$6",
-        description: "A bowl when the skillet is too much.",
-      },
-      {
-        name: "1/2 Biscuits & Gravy",
-        price: "$7",
-        description: "Half order of biscuits and sausage gravy.",
-      },
-      {
-        name: "English Muffin",
-        price: "Ask",
-        description: "Toasted, ready for butter or an egg.",
-      },
-      {
-        name: "House Fries or Waffle Fries",
-        price: "Ask",
-        description: "Hand-cut house fries or waffle fries.",
-      },
-      {
-        name: "Onion Rings",
-        price: "Ask",
-        description: "Half pound, beer battered.",
+        description: "A bowl of oatmeal.",
       },
     ],
   },
   {
-    id: "sweets",
-    label: "Cakes, coffee & shakes",
-    note: "Homemade pancakes, hand-dipped ice cream, and a cup that does not quit. Kingsley has the larger coffee and ice cream.",
+    id: "drinks",
+    label: "Beverages",
     items: [
       {
-        name: "Homemade Pancakes",
-        price: "Ask",
-        description:
-          "One cake or two. Blueberry and chocolate chip on the board too.",
-        tags: ["Famous"],
-      },
-      {
-        name: "French Toast",
-        price: "Ask",
-        description: "Classic, or cinnamon-roll French toast.",
-      },
-      {
-        name: "Grilled Cinnamon Roll",
-        price: "Ask",
-        description: "On the breakfast board and the dessert board.",
-      },
-      {
-        name: "Malts & Shakes",
-        price: "Ask",
-        description:
-          "Chocolate, vanilla, cherry, strawberry, Oreo, peanut butter, banana, and more. Thick enough for two straws.",
-      },
-      {
-        name: "Pie of the Day",
-        price: "Ask",
-        description: "Ask the window what came out of the oven.",
-      },
-      {
         name: "Coffee",
-        price: "Ask",
-        description: "Drip, and plenty of it. Larger cup at Kingsley.",
+        price: "$3",
+        description: "A cup that does not quit.",
+      },
+      {
+        name: "Hot Tea",
+        price: "$3",
+        description: "Hot tea.",
+      },
+      {
+        name: "Fresh Brewed Ice Tea",
+        price: "$3",
+        description: "Fresh brewed iced tea.",
+      },
+      {
+        name: "Sweet Tea",
+        price: "$3",
+        description: "Sweet iced tea.",
+      },
+      {
+        name: "Raspberry Ice Tea",
+        price: "$3",
+        description: "Raspberry iced tea.",
+      },
+      {
+        name: "Lemonade",
+        price: "$3",
+        description: "Classic lemonade.",
+      },
+      {
+        name: "Cherry Lemonade",
+        price: "$3",
+        description: "Cherry lemonade.",
+      },
+      {
+        name: "Strawberry Lemonade",
+        price: "$3",
+        description: "Strawberry lemonade.",
+      },
+      {
+        name: "Raspberry Lemonade",
+        price: "$3",
+        description: "Raspberry lemonade.",
+      },
+      {
+        name: "Shirley Temple",
+        price: "$3",
+        description: "A Shirley Temple.",
+      },
+      {
+        name: "Arnold Palmer",
+        price: "$3",
+        description: "Iced tea and lemonade.",
+      },
+      {
+        name: "Soft Drink",
+        price: "$3",
+        description:
+          "Pepsi, Diet Pepsi, Mug Root Beer, Starry, Mtn. Dew, Dr. Pepper, Orange Crush, or Cherry Pepsi.",
+      },
+      {
+        name: "Juice or Milk",
+        price: "$3 / $4",
+        description:
+          "Apple, orange, tomato, milk, or chocolate milk. Small $3, large $4.",
       },
     ],
   },
@@ -489,10 +464,10 @@ export const menu: MenuCategory[] = [
 export const family = {
   headline: "A Kingsley diner with Traverse City roots.",
   intro:
-    "J&S Hamburg Kingsley is a family-owned diner at 413 W Main Street. We carry the same recipes that have kept the South Airport J&S busy in Traverse City since 1978 — burgers, breakfast, and a cup that does not quit.",
+    "J&S Hamburg Kingsley is a family-owned diner at 413 W Main Street. We carry the same recipes that have kept the South Airport J&S busy in Traverse City since 1978 — breakfast, omelets, and a cup that does not quit.",
   story: [
     "Jason and Tiffany McQueer took the keys to J&S Hamburg South Airport in 2014 and kept it a small-town diner: honest plates, regulars by name, and a grill that starts early.",
-    "Kingsley asked for a place like that on Main Street. In 2025 we opened this second location so you do not have to drive into town for the same breakfast, the same burger, and the same welcome.",
+    "Kingsley asked for a place like that on Main Street. In 2025 we opened this second location so you do not have to drive into town for the same breakfast and the same welcome.",
     "When we are not on the line, we pack meals for Project Feed the Kids, the nonprofit the family started so no kid around here has to go without lunch. Come hungry. Stay for a second cup.",
   ],
   timeline: [
@@ -518,7 +493,7 @@ export const family = {
       year: "2025",
       title: "Kingsley opens",
       detail:
-        "413 W Main Street. Same quality, hometown hours, a locomotive on the wall and a burger on the grill.",
+        "413 W Main Street. Same quality, hometown hours, a locomotive on the wall and breakfast on the grill.",
     },
   ],
   crew: [
@@ -530,7 +505,7 @@ export const family = {
     {
       name: "Kingsley",
       role: "413 W Main Street",
-      note: "Breakfast and burgers on Main Street, Wednesday through Sunday. Drive-through when you are in a hurry.",
+      note: "Breakfast anytime on Main Street, Wednesday through Sunday. Drive-through when you are in a hurry.",
     },
     {
       name: "Feed the Kids",

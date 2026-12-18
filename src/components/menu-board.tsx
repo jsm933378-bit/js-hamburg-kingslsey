@@ -41,7 +41,7 @@ export function MenuBoard() {
           id="menu-search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search pancakes, Bronco, hash…"
+          placeholder="Search pancakes, Kingsley, hash…"
           className="mb-3 h-11 w-full rounded-md border border-primary/30 bg-black/80 px-3 font-mono text-sm text-cream placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none"
         />
         <div className="flex flex-wrap gap-2">
@@ -69,8 +69,8 @@ export function MenuBoard() {
             NOTHING ON THIS TRACK
           </p>
           <p className="mx-auto mt-3 max-w-md text-muted-foreground">
-            No plates match that search. Try “pancake,” “Bronco,” or clear the
-            filter and browse the whole board.
+            No plates match that search. Try “pancake,” “Kingsley,” or “hash,”
+            or clear the filter and browse the whole board.
           </p>
           <Button
             className="mt-6"

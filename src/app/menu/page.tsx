@@ -1,30 +1,34 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { MenuBoard } from "@/components/menu-board";
 import { buttonVariants } from "@/components/ui/button";
-import { diner } from "@/lib/diner";
+import { diner, menuFeeNote, menuRevision } from "@/lib/diner";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Menu",
-  description: `The board at ${diner.name} Kingsley: breakfast, burgers, homemade pancakes, and coffee.`,
+  description: `The breakfast board at ${diner.name} Kingsley: omelets, platters, homemade pancakes, hash, and coffee.`,
 };
 
 export default function MenuPage() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
       <p className="font-mono text-xs uppercase tracking-[0.28em] text-ember">
-        {diner.address.street} · Kingsley
+        {diner.address.street} · Kingsley · {menuRevision}
       </p>
       <h1 className="mt-2 font-heading text-6xl tracking-[0.08em] text-cream sm:text-7xl">
         THE BOARD
       </h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-cream/80">
-        Same South Airport favorites, cooked in Kingsley. Breakfast anytime we
-        are open, hand-pattied burgers, and homemade pancakes. Window prices
-        marked Ask can change — call {diner.phone} or order online. Wednesday
-        through Friday 7 to 3, Saturday and Sunday 8 to 3.
+        Breakfast anytime we are open. This is the Kingsley menu Tiffany drew
+        up — omelets, platters, homemade pancakes, and hash, with the prices
+        on the printed board. Wednesday through Friday 7 to 3, Saturday and
+        Sunday 8 to 3.
+      </p>
+      <p className="mt-3 max-w-2xl font-mono text-xs text-muted-foreground">
+        {menuFeeNote}
       </p>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <a
@@ -51,6 +55,22 @@ export default function MenuPage() {
       <div className="mt-10">
         <MenuBoard />
       </div>
+      <figure className="mt-16 overflow-hidden rounded-md border border-primary/30 bg-black/70">
+        <figcaption className="border-b border-primary/20 px-4 py-3 font-mono text-xs uppercase tracking-[0.18em] text-ember">
+          Printed board · {menuRevision}
+        </figcaption>
+        <a href={diner.printedMenuSrc} target="_blank" rel="noopener noreferrer">
+          <Image
+            src={diner.printedMenuSrc}
+            alt={`Printed ${diner.fullName} breakfast menu, ${menuRevision}`}
+            width={1294}
+            height={2000}
+            className="mx-auto h-auto w-full max-w-3xl bg-cream"
+            sizes="(max-width: 768px) 100vw, 48rem"
+            quality={90}
+          />
+        </a>
+      </figure>
     </div>
   );
 }
