@@ -59,7 +59,7 @@ export const menuFeeNote =
 
 export const featuredPlates = [
   {
-    name: "Kingsley Platter",
+    name: "Kingsley",
     price: "$14",
     blurb: "Three eggs, choice of potato, two breakfast meats, and toast. The hometown plate.",
     badge: "Breakfast",
