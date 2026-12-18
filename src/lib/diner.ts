@@ -665,21 +665,16 @@ export const menu: MenuCategory[] = [
         description: "A cinnamon roll, grilled.",
       },
       {
-        name: "Carrot Cake",
-        price: "$8",
-        description: "A slice of carrot cake.",
-      },
-      {
         name: "Regular Shake",
         price: "$6",
         description:
-          "Chocolate, vanilla, cherry, strawberry, Oreo, chocolate Oreo, or chocolate peanut butter. Topped with whipped cream.",
+          "Chocolate, vanilla, cherry, Oreo, chocolate Oreo, or chocolate peanut butter. Topped with whipped cream.",
       },
       {
         name: "Specialty Shake or Malt",
         price: "$7",
         description:
-          "Chocolate raspberry, M&M, strawberry banana, chocolate banana, root beer float, or mint. Topped with whipped cream.",
+          "Chocolate raspberry, M&M, root beer float, or mint. Topped with whipped cream.",
       },
     ],
   },
@@ -702,7 +697,7 @@ export const menu: MenuCategory[] = [
         name: "Lemonade & mixers",
         price: "$3",
         description:
-          "Lemonade, cherry, strawberry, or raspberry lemonade. Shirley Temple or Arnold Palmer.",
+          "Lemonade, cherry, or raspberry lemonade. Shirley Temple or Arnold Palmer.",
       },
       {
         name: "Soft drink",
@@ -714,7 +709,7 @@ export const menu: MenuCategory[] = [
         name: "Juice or milk",
         price: "$3 / $4",
         description:
-          "Apple, orange, tomato, milk, or chocolate milk. Small $3, large $4.",
+          "Orange, tomato, milk, or chocolate milk. Small $3, large $4.",
       },
     ],
   },
