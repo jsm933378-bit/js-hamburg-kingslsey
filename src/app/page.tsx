@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { DepartureBoard } from "@/components/departure-board";
+import { SpecialsSign } from "@/components/specials-sign";
 import { buttonVariants } from "@/components/ui/button";
 import { diner, featuredPlates } from "@/lib/diner";
 import { cn } from "@/lib/utils";
@@ -51,6 +52,10 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-4 pb-4 sm:px-6 sm:pb-6">
+        <SpecialsSign />
       </section>
 
       <section className="border-y border-primary/20 bg-black/72 backdrop-blur-[2px]">

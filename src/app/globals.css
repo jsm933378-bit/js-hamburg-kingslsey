@@ -170,3 +170,50 @@
   transform-origin: center;
   animation: wheel-turn 4.8s linear infinite;
 }
+
+@keyframes diner-bulb {
+  0%,
+  18% {
+    opacity: 1;
+    box-shadow: 0 0 7px oklch(0.82 0.19 55);
+  }
+  42%,
+  68% {
+    opacity: 0.22;
+    box-shadow: none;
+  }
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 7px oklch(0.82 0.19 55);
+  }
+}
+
+@keyframes diner-open {
+  0%,
+  42% {
+    opacity: 1;
+  }
+  50%,
+  92% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.specials-bulb {
+  animation: diner-bulb 1.05s steps(2, end) infinite;
+}
+
+.specials-open {
+  animation: diner-open 1.6s steps(2, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specials-bulb,
+  .specials-open {
+    animation: none;
+    opacity: 1;
+  }
+}

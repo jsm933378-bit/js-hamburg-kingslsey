@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { MenuBoard } from "@/components/menu-board";
+import { SpecialsSign } from "@/components/specials-sign";
 import { buttonVariants } from "@/components/ui/button";
 import { diner, menuFeeNote, menuRevision } from "@/lib/diner";
 import { cn } from "@/lib/utils";
@@ -50,7 +51,10 @@ export default function MenuPage() {
           HOURS &amp; MAP
         </Link>
       </div>
-      <div className="mt-10">
+      <div className="mx-auto mt-10 max-w-3xl">
+        <SpecialsSign />
+      </div>
+      <div className="mt-12">
         <MenuBoard />
       </div>
     </div>
