@@ -173,41 +173,73 @@
 
 @keyframes diner-bulb {
   0%,
-  18% {
+  45% {
     opacity: 1;
-    box-shadow: 0 0 7px oklch(0.82 0.19 55);
+    background: radial-gradient(
+      circle at 32% 28%,
+      #fff 0 28%,
+      #ffe27a 42%,
+      #ff7a12 100%
+    );
+    box-shadow:
+      0 0 4px 1px #fff8,
+      0 0 10px 3px oklch(0.82 0.22 55),
+      0 0 18px 5px oklch(0.7 0.2 48 / 0.85);
   }
-  42%,
-  68% {
-    opacity: 0.22;
-    box-shadow: none;
-  }
+  55%,
   100% {
-    opacity: 1;
-    box-shadow: 0 0 7px oklch(0.82 0.19 55);
+    opacity: 0.28;
+    background: radial-gradient(
+      circle at 32% 28%,
+      oklch(0.45 0.08 55) 0 40%,
+      oklch(0.28 0.08 48) 100%
+    );
+    box-shadow: 0 0 1px oklch(0.5 0.1 48 / 0.4);
   }
 }
 
 @keyframes diner-open {
   0%,
-  42% {
+  40% {
     opacity: 1;
+    text-shadow: 0 0 10px oklch(0.82 0.22 55);
   }
   50%,
-  92% {
-    opacity: 0.35;
+  90% {
+    opacity: 0.28;
+    text-shadow: none;
   }
   100% {
     opacity: 1;
+    text-shadow: 0 0 10px oklch(0.82 0.22 55);
   }
 }
 
+.marquee-rail {
+  background: #140c04;
+}
+
 .specials-bulb {
-  animation: diner-bulb 1.05s steps(2, end) infinite;
+  display: block;
+  width: clamp(0.45rem, 1.7vw, 0.78rem);
+  height: clamp(0.45rem, 1.7vw, 0.78rem);
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 32% 28%,
+    #fff 0 28%,
+    #ffe27a 42%,
+    #ff7a12 100%
+  );
+  animation: diner-bulb 0.72s steps(1, end) infinite;
+}
+
+.specials-bulb:nth-child(even) {
+  animation-delay: 0.36s;
 }
 
 .specials-open {
-  animation: diner-open 1.6s steps(2, end) infinite;
+  animation: diner-open 1.15s steps(1, end) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
