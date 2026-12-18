@@ -12,7 +12,20 @@ export const diner = {
     "https://maps.google.com/maps?q=413+W+Main+St+Kingsley+MI+49649&output=embed",
   orderUrl: "https://jshamburgkingsley.kwickmenu.com/",
   southAirportUrl: "https://jshamburgsouth.com/",
-  printedMenuSrc: "/images/kingsley-breakfast-menu.jpg",
+  printedMenus: [
+    {
+      src: "/images/kingsley-breakfast-menu.jpg",
+      label: "Breakfast",
+      width: 1294,
+      height: 2000,
+    },
+    {
+      src: "/images/kingsley-lunch-menu.jpg",
+      label: "Burgers & sandwiches",
+      width: 5712,
+      height: 4284,
+    },
+  ],
   address: {
     street: "413 W Main St",
     city: "Kingsley",
@@ -49,13 +62,13 @@ export const featuredPlates = [
     name: "Kingsley Platter",
     price: "$14",
     blurb: "Three eggs, choice of potato, two breakfast meats, and toast. The hometown plate.",
-    badge: "House",
+    badge: "Breakfast",
   },
   {
-    name: "Southern Omelet",
-    price: "$15",
-    blurb: "American fries, sausage, mushrooms, and American cheese, smothered in sausage gravy.",
-    badge: "All day",
+    name: "Bronco",
+    price: "$16",
+    blurb: "1/3 lb hand-pattied, bacon, pepper jack, haystack onions, homemade BBQ, served with fries.",
+    badge: "House burger",
   },
   {
     name: "2 Homemade Cakes",
@@ -70,7 +83,12 @@ export type MenuCategoryId =
   | "platters"
   | "hash"
   | "pancakes"
+  | "appetizers"
+  | "soups"
+  | "sandwiches"
+  | "burgers"
   | "sides"
+  | "treats"
   | "drinks";
 
 export type MenuItem = {
@@ -384,6 +402,286 @@ export const menu: MenuCategory[] = [
         price: "$6",
         description: "A bowl of oatmeal.",
       },
+      {
+        name: "Coleslaw",
+        price: "$2",
+        description: "A side of slaw.",
+      },
+      {
+        name: "Apple Sauce",
+        price: "$2",
+        description: "A side of apple sauce.",
+      },
+      {
+        name: "Waffle Fries",
+        price: "$4",
+        description: "A side of waffle fries.",
+      },
+      {
+        name: "House Fries",
+        price: "$3",
+        description: "A side of house fries.",
+      },
+      {
+        name: "Onion Chips",
+        price: "$5",
+        description: "A side of onion chips.",
+      },
+      {
+        name: "Chicken Strips",
+        price: "$13",
+        description: "Four breaded breast fillets with fries.",
+      },
+      {
+        name: "Coney Dogs",
+        price: "$12",
+        description: "Two Detroit-style coneys with fries.",
+      },
+    ],
+  },
+  {
+    id: "appetizers",
+    label: "Appetizers",
+    items: [
+      {
+        name: "Chili Fries",
+        price: "$10",
+        description:
+          "Waffle fries smothered in homemade chili, cheddar cheese, and onions.",
+      },
+      {
+        name: "Fried Pickle Spears",
+        price: "$8",
+        description: "Delicious pickles, hand-battered and deep fried.",
+      },
+      {
+        name: "Deep Fried Mushrooms",
+        price: "$8",
+        description: "Deep fried mushrooms.",
+      },
+      {
+        name: "Fried Mozzarella Squares",
+        price: "$8",
+        description: "Fried mozzarella squares.",
+      },
+      {
+        name: "Crispy Battered Wings",
+        price: "$16",
+        description: "Twelve wings. BBQ, buffalo, or original.",
+      },
+      {
+        name: "Gero's Loaded Tots",
+        price: "$10",
+        description:
+          "Tater tots covered in nacho cheese, diced bacon, ranch, and green onion.",
+      },
+    ],
+  },
+  {
+    id: "soups",
+    label: "Soup & salads",
+    note: "Ask your server about the homemade soup of the day.",
+    items: [
+      {
+        name: "Homemade Soup or Chili",
+        price: "$6 / $7",
+        description: "Cup $6, bowl $7.",
+      },
+      {
+        name: "Chef Salad",
+        price: "$14",
+        description:
+          "Lettuce, ham, turkey, tomato, American cheese, Swiss cheese, and a boiled egg.",
+      },
+      {
+        name: "House Salad",
+        price: "$7",
+        description: "Lettuce, tomatoes, cheddar cheese, red onions, and croutons.",
+      },
+    ],
+  },
+  {
+    id: "sandwiches",
+    label: "Sandwiches",
+    note: "Add waffle fries, tots, or onion chips for $2. Make any sandwich a wrap.",
+    items: [
+      {
+        name: "Crispy Chicken",
+        price: "$12",
+        description:
+          "Crispy chicken breast, cheddar, lettuce, tomato, and mayo on a bun. Crispy or buffalo. Served with fries.",
+      },
+      {
+        name: "Reuben",
+        price: "$13",
+        description:
+          "Corned beef, Swiss, sauerkraut, and thousand island on rye. Served with fries.",
+      },
+      {
+        name: "The Boss",
+        price: "$14",
+        description:
+          "Sliced corned beef, turkey, American, Swiss, lettuce, pickles, and fire-house sauce on a grilled bun. Served with fries.",
+        tags: ["House"],
+      },
+      {
+        name: "Philly Steak",
+        price: "$14",
+        description:
+          "Rib steak, green peppers, onions, and Swiss piled high on a sub. Served with fries.",
+      },
+      {
+        name: "4 Cheese Grilled Cheese",
+        price: "$12",
+        description:
+          "Swiss, American, cheddar, and pepper jack on homemade grilled white. Served with fries.",
+        tags: ["House"],
+      },
+      {
+        name: "Grilled Ham & Cheese",
+        price: "$13",
+        description:
+          "Sliced pit ham and American cheese on homemade white. Served with fries.",
+      },
+      {
+        name: "Tuna Melt",
+        price: "$14",
+        description:
+          "Homemade tuna salad, American cheese, lettuce, and tomato on homemade grilled white. Served with fries.",
+      },
+      {
+        name: "Pulled Pork",
+        price: "$14",
+        description:
+          "Slow-cooked pork, homemade barbecue, and haystack onions. Served with fries.",
+      },
+      {
+        name: "BLT",
+        price: "$12",
+        description:
+          "Bacon, fresh lettuce, tomato, and mayo on homemade white. Served with chips.",
+      },
+      {
+        name: "Club",
+        price: "$16",
+        description:
+          "Turkey, bacon, ham, Swiss, American, lettuce, tomato, and mayo on toasted homemade white. Served with chips.",
+        tags: ["House"],
+      },
+      {
+        name: "Buffalo Chicken Ranch Wrap",
+        price: "$13",
+        description:
+          "Crispy chicken tossed with buffalo sauce, lettuce, tomatoes, cheddar, and ranch. Served with chips.",
+      },
+      {
+        name: "South West Chicken Wrap",
+        price: "$13",
+        description:
+          "Crispy chicken tossed with southwest sauce, lettuce, tortilla strips, and cheddar. Served with chips.",
+      },
+    ],
+  },
+  {
+    id: "burgers",
+    label: "Burgers",
+    note: "Fresh hand-pattied daily. Classic burgers come with chips and a pickle spear. Add waffle fries, tots, or onion chips for $2. Make it a basket with house fries and slaw for $3.",
+    items: [
+      {
+        name: "1/4 lb Single",
+        price: "$10",
+        description: "Quarter-pound burger with chips and a pickle. Deluxe: lettuce, tomato, and mayo.",
+      },
+      {
+        name: "1/4 lb Double",
+        price: "$12",
+        description: "Two quarter-pound patties with chips and a pickle.",
+      },
+      {
+        name: "J&S Double Smash Patty",
+        price: "$11",
+        description: "Two smash patties, the Kingsley way.",
+      },
+      {
+        name: "Bronco",
+        price: "$16",
+        description:
+          "1/3 lb, bacon, pepper jack, haystack onions, homemade BBQ. Served with fries.",
+        tags: ["House"],
+      },
+      {
+        name: "Cowboy",
+        price: "$16",
+        description:
+          "1/3 lb, grilled mushrooms, fried onions, bacon, pepper jack, homemade BBQ. Served with fries.",
+        tags: ["House"],
+      },
+      {
+        name: "Fire House",
+        price: "$14",
+        description:
+          "1/3 lb, jalapeños, pepper jack, and zesty mayo. Served with fries.",
+      },
+      {
+        name: "Breakfast Burger",
+        price: "$15",
+        description:
+          "1/3 lb, bacon, American cheese, fried egg, hash browns, and mayo. Served with fries.",
+      },
+      {
+        name: "Conductor",
+        price: "$14",
+        description:
+          "1/3 lb, American cheese, bacon, ketchup, mustard, pickles, and onion. Served with fries.",
+        tags: ["House"],
+      },
+      {
+        name: "Olive",
+        price: "$14",
+        description: "1/3 lb, olives, Swiss cheese, and mayo. Served with fries.",
+      },
+      {
+        name: "Patty Melt",
+        price: "$13",
+        description:
+          "Swiss cheese and fried onions on homemade rye bread.",
+      },
+      {
+        name: "Burger toppers",
+        price: "$1",
+        description:
+          "Each: fried onion, mushrooms, jalapeños, olives, or bacon. Cheese: American, cheddar, pepper jack, or Swiss.",
+        tags: ["Add-on"],
+      },
+    ],
+  },
+  {
+    id: "treats",
+    label: "Tasty treats",
+    note: "Ask for the ice cream and coffee menu too.",
+    items: [
+      {
+        name: "Grilled Cinnamon Roll",
+        price: "$5",
+        description: "A cinnamon roll, grilled.",
+      },
+      {
+        name: "Carrot Cake",
+        price: "$8",
+        description: "A slice of carrot cake.",
+      },
+      {
+        name: "Regular Shake",
+        price: "$6",
+        description:
+          "Chocolate, vanilla, cherry, strawberry, Oreo, chocolate Oreo, or chocolate peanut butter. Topped with whipped cream.",
+      },
+      {
+        name: "Specialty Shake or Malt",
+        price: "$7",
+        description:
+          "Chocolate raspberry, M&M, strawberry banana, chocolate banana, root beer float, or mint. Topped with whipped cream.",
+      },
     ],
   },
   {
@@ -464,10 +762,10 @@ export const menu: MenuCategory[] = [
 export const family = {
   headline: "A Kingsley diner with Traverse City roots.",
   intro:
-    "J&S Hamburg Kingsley is a family-owned diner at 413 W Main Street. We carry the same recipes that have kept the South Airport J&S busy in Traverse City since 1978 — breakfast, omelets, and a cup that does not quit.",
+    "J&S Hamburg Kingsley is a family-owned diner at 413 W Main Street. We carry the same recipes that have kept the South Airport J&S busy in Traverse City since 1978 — breakfast, burgers, and a cup that does not quit.",
   story: [
     "Jason and Tiffany McQueer took the keys to J&S Hamburg South Airport in 2014 and kept it a small-town diner: honest plates, regulars by name, and a grill that starts early.",
-    "Kingsley asked for a place like that on Main Street. In 2025 we opened this second location so you do not have to drive into town for the same breakfast and the same welcome.",
+    "Kingsley asked for a place like that on Main Street. In 2025 we opened this second location so you do not have to drive into town for the same breakfast, the same burger, and the same welcome.",
     "When we are not on the line, we pack meals for Project Feed the Kids, the nonprofit the family started so no kid around here has to go without lunch. Come hungry. Stay for a second cup.",
   ],
   timeline: [
@@ -493,7 +791,7 @@ export const family = {
       year: "2025",
       title: "Kingsley opens",
       detail:
-        "413 W Main Street. Same quality, hometown hours, a locomotive on the wall and breakfast on the grill.",
+        "413 W Main Street. Same quality, hometown hours, a locomotive on the wall and a burger on the grill.",
     },
   ],
   crew: [
@@ -505,7 +803,7 @@ export const family = {
     {
       name: "Kingsley",
       role: "413 W Main Street",
-      note: "Breakfast anytime on Main Street, Wednesday through Sunday. Drive-through when you are in a hurry.",
+      note: "Breakfast and burgers on Main Street, Wednesday through Sunday. Drive-through when you are in a hurry.",
     },
     {
       name: "Feed the Kids",
