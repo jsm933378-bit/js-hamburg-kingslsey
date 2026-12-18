@@ -32,10 +32,14 @@ export const metadata: Metadata = {
     template: `%s · ${diner.name} Kingsley`,
   },
   description:
-    "Family-owned diner on Main Street in Kingsley, Michigan. Breakfast, burgers, and coffee. Wednesday through Sunday.",
+    "Family-owned diner on Main Street in Kingsley, Michigan. Breakfast, burgers, homemade pancakes, and coffee. Wednesday through Sunday at 413 W Main St.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html
       lang="en"

@@ -40,13 +40,13 @@ export default function HomePage() {
                 SEE THE MENU
               </Link>
               <Link
-                href="/about"
+                href="/visit"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
                   "h-12 rounded-sm border-primary/50 bg-black/35 px-6 font-heading text-lg tracking-[0.16em] text-cream"
                 )}
               >
-                MEET THE FAMILY
+                HOURS &amp; MAP
               </Link>
             </div>
           </div>
@@ -107,15 +107,26 @@ export default function HomePage() {
             stop at {diner.address.street} for breakfast, burgers, and a second
             cup.
           </p>
-          <Link
-            href="/about"
-            className={cn(
-              buttonVariants({ variant: "outline" }),
-              "mt-6 h-11 rounded-sm border-primary/50 px-5 font-heading tracking-[0.16em] text-cream"
-            )}
-          >
-            READ THE STORY
-          </Link>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/about"
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "h-11 rounded-sm border-primary/50 px-5 font-heading tracking-[0.16em] text-cream"
+              )}
+            >
+              READ THE STORY
+            </Link>
+            <Link
+              href="/visit"
+              className={cn(
+                buttonVariants(),
+                "h-11 rounded-sm px-5 font-heading tracking-[0.16em]"
+              )}
+            >
+              PLAN A STOP
+            </Link>
+          </div>
         </div>
         <DepartureBoard />
       </section>

@@ -14,10 +14,11 @@ Open [http://localhost:43147](http://localhost:43147).
 ## Pages
 
 - `/` — hero over the locomotive, featured plates, hours
-- `/menu` — searchable diner menu
+- `/menu` — searchable diner menu (South Airport favorites + Kingsley ala carte prices)
+- `/visit` — hours, map, phone, and online ordering
 - `/about` — Kingsley story, timeline, family
 
-Hours, address, and phone live in `src/lib/diner.ts`. Menu items there are still sample plates until the real board is provided.
+Hours, address, phone, and the menu live in `src/lib/diner.ts`.
 
 ## Stack
 

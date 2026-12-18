@@ -44,6 +44,14 @@ export function SiteFooter() {
                 {diner.phone}
               </a>
             </p>
+            <p className="mt-2">
+              <Link
+                href="/visit"
+                className="font-heading text-sm tracking-[0.14em] text-primary hover:underline"
+              >
+                HOURS &amp; MAP →
+              </Link>
+            </p>
           </div>
 
           <div>

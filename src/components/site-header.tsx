@@ -10,6 +10,7 @@ import { LocomotiveMark } from "@/components/locomotive-mark";
 const links = [
   { href: "/", label: "Home" },
   { href: "/menu", label: "Menu" },
+  { href: "/visit", label: "Visit" },
   { href: "/about", label: "About" },
 ] as const;
 
@@ -41,7 +42,7 @@ export function SiteHeader() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "rounded-sm px-2 py-2 font-heading text-base tracking-[0.12em] transition-colors sm:px-3 sm:text-lg sm:tracking-[0.16em]",
+                  "rounded-sm px-1.5 py-2 font-heading text-sm tracking-[0.1em] transition-colors sm:px-3 sm:text-lg sm:tracking-[0.16em]",
                   active
                     ? "bg-primary text-primary-foreground"
                     : "text-cream hover:bg-primary/15 hover:text-primary"
@@ -51,6 +52,14 @@ export function SiteHeader() {
               </Link>
             );
           })}
+          <a
+            href={diner.orderUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden rounded-sm bg-ember px-2 py-2 font-heading text-sm tracking-[0.12em] text-black hover:bg-primary sm:inline-block sm:px-3 sm:text-lg sm:tracking-[0.16em]"
+          >
+            ORDER
+          </a>
         </nav>
       </div>
     </header>

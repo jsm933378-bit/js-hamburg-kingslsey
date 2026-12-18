@@ -6,7 +6,12 @@ export const diner = {
   established: 1978,
   phone: "(231) 263-8500",
   phoneTel: "+12312638500",
+  email: "Jshamburgsouthairport@yahoo.com",
   mapsUrl: "https://maps.google.com/?q=413+W+Main+St+Kingsley+MI+49649",
+  mapEmbedUrl:
+    "https://maps.google.com/maps?q=413+W+Main+St+Kingsley+MI+49649&output=embed",
+  orderUrl: "https://jshamburgkingsley.kwickmenu.com/",
+  southAirportUrl: "https://jshamburgsouth.com/",
   address: {
     street: "413 W Main St",
     city: "Kingsley",
@@ -16,8 +21,16 @@ export const diner = {
 } as const;
 
 export const hours: { days: string; time: string; daysOfWeek: number[] }[] = [
-  { days: "Wednesday – Friday", time: "7:00 AM – 3:00 PM", daysOfWeek: [3, 4, 5] },
-  { days: "Saturday – Sunday", time: "8:00 AM – 3:00 PM", daysOfWeek: [6, 0] },
+  {
+    days: "Wednesday – Friday",
+    time: "7:00 AM – 3:00 PM",
+    daysOfWeek: [3, 4, 5],
+  },
+  {
+    days: "Saturday – Sunday",
+    time: "8:00 AM – 3:00 PM",
+    daysOfWeek: [6, 0],
+  },
   { days: "Monday – Tuesday", time: "Closed", daysOfWeek: [1, 2] },
 ];
 
@@ -28,32 +41,32 @@ export function getTodayHours() {
 
 export const featuredPlates = [
   {
-    name: "Caboose Skillet",
-    price: "$13.50",
-    blurb: "Two eggs, crispy hash, sausage, peppers, and a blanket of cheddar.",
+    name: "Homemade Pancakes",
+    price: "Ask",
+    blurb: "The cakes people drive over for. Stack them, or swap toast on a platter.",
+    badge: "Famous",
+  },
+  {
+    name: "Bronco Burger",
+    price: "Ask",
+    blurb: "Hand-pattied 1/3 lb, bacon, pepper jack, haystack onions, homemade BBQ.",
+    badge: "House burger",
+  },
+  {
+    name: "Country Fried Steak",
+    price: "Ask",
+    blurb: "Hand-battered steak, sausage gravy, two eggs, potato, and toast. All day.",
     badge: "All day",
-  },
-  {
-    name: "Iron Horse Burger",
-    price: "$14.00",
-    blurb: "Smash patty, grilled onions, diner sauce, American, toasted bun.",
-    badge: "House favorite",
-  },
-  {
-    name: "Chocolate Cream Pie",
-    price: "$5.50",
-    blurb: "A cold slice after a hot burger. One never lasts long on Main Street.",
-    badge: "Save room",
   },
 ] as const;
 
 export type MenuCategoryId =
   | "breakfast"
-  | "skillets"
-  | "plates"
+  | "omelets"
+  | "burgers"
+  | "sandwiches"
   | "sides"
-  | "sweets"
-  | "drinks";
+  | "sweets";
 
 export type MenuItem = {
   name: string;
@@ -72,177 +85,402 @@ export type MenuCategory = {
 export const menu: MenuCategory[] = [
   {
     id: "breakfast",
-    label: "Breakfast",
-    note: "Served all day. Coffee refills stay on the house.",
+    label: "Breakfast platters",
+    note: "Breakfast anytime while we are open. Same South Airport favorites, cooked on Main Street.",
     items: [
       {
-        name: "Depot French Toast",
-        price: "$11.50",
+        name: "South Airport",
+        price: "Ask",
         description:
-          "Thick-cut griddle toast, orange zest, powdered sugar, warm maple.",
-        tags: ["Vegetarian"],
+          "Two eggs, choice of potato, bacon, sausage, or ham, and toast.",
+        tags: ["Classic"],
       },
       {
-        name: "Engineer’s Two-Egg Plate",
-        price: "$10.00",
+        name: "Traverse City",
+        price: "Ask",
         description:
-          "Eggs any style, toast, hash browns, and your choice of bacon or sausage.",
+          "Three eggs, choice of potato, two breakfast meats, and toast.",
       },
       {
-        name: "Hotcakes & Links",
-        price: "$10.50",
-        description: "Three buttermilk cakes, butter, maple, two sausage links.",
-        tags: ["Kids love it"],
+        name: "Hungry Man",
+        price: "Ask",
+        description:
+          "Three eggs, two bacon, two sausage, a thick slice of ham, potato, and toast.",
+        tags: ["Big"],
       },
       {
-        name: "Western Omelet",
-        price: "$12.00",
-        description: "Ham, onion, pepper, cheddar. Comes with toast and hash.",
+        name: "Country Fried Steak",
+        price: "Ask",
+        description:
+          "Two eggs, homemade country fried steak under sausage gravy, potato, and toast.",
       },
       {
-        name: "Steel-Cut Oatmeal",
-        price: "$7.50",
-        description: "Brown sugar, raisins, and a side of toast.",
-        tags: ["Vegetarian"],
+        name: "Biscuits & Gravy",
+        price: "Ask",
+        description:
+          "Fresh biscuits smothered in sausage gravy, served with two eggs.",
+      },
+      {
+        name: "Stuffed Biscuits & Gravy",
+        price: "Ask",
+        description:
+          "Two biscuits stuffed with hash browns, eggs, and American cheese, then the gravy.",
+      },
+      {
+        name: "2, 2, 2 & 2",
+        price: "Ask",
+        description: "Two eggs, two pancakes, two bacon, two sausage.",
+      },
+      {
+        name: "Steak & Eggs",
+        price: "Ask",
+        description: "8 oz sirloin, two eggs, choice of potato, and toast.",
+      },
+      {
+        name: "Western Hash Browns",
+        price: "Ask",
+        description:
+          "Two eggs over hash browns with peppers, onions, tomatoes, mushrooms, cheddar, and ham or sausage.",
+      },
+      {
+        name: "Eggs Fitzgerald",
+        price: "Ask",
+        description:
+          "Basted eggs and corned beef on an open English muffin, sausage gravy, horseradish, green onions.",
+      },
+      {
+        name: "Breakfast Burrito",
+        price: "Ask",
+        description:
+          "Egg, sausage, onion, green pepper, and cheddar in a flour tortilla.",
+      },
+      {
+        name: "Breakfast Sandwich",
+        price: "Ask",
+        description: "Sausage, egg, and cheese. Single or double.",
+      },
+      {
+        name: "Classic Corned Beef Hash",
+        price: "Ask",
+        description:
+          "Homemade hash mixed with American fries, two eggs, and toast. Not from a can.",
+        tags: ["Scratch"],
+      },
+      {
+        name: "Border Corned Beef Hash",
+        price: "Ask",
+        description: "Hash topped with salsa and pepper jack, two eggs, toast.",
+      },
+      {
+        name: "Irish Corned Beef Hash",
+        price: "Ask",
+        description: "Hash topped with Swiss, two eggs, and toast.",
+      },
+      {
+        name: "American Hash",
+        price: "Ask",
+        description:
+          "Fresh ground beef, onion, and mushrooms, American cheese, two eggs, toast.",
       },
     ],
   },
   {
-    id: "skillets",
-    label: "Skillets & Sandwiches",
+    id: "omelets",
+    label: "Omelets",
+    note: "Served with toast or a pancake. Build-your-own extras: veggies $1, meats $2, potato or cheese $1.",
     items: [
       {
-        name: "Caboose Skillet",
-        price: "$13.50",
+        name: "Farmers",
+        price: "Ask",
         description:
-          "Eggs, hash, sausage, roasted peppers, melted cheddar. The one people drive for.",
-        tags: ["Signature"],
+          "American fries, sausage, tomatoes, mushrooms, and American cheese.",
       },
       {
-        name: "Garden Skillet",
-        price: "$12.50",
-        description: "Eggs, hash, mushrooms, spinach, tomato, Swiss.",
-        tags: ["Vegetarian"],
+        name: "Southern",
+        price: "Ask",
+        description:
+          "American fries, sausage, mushrooms, American cheese, smothered in sausage gravy.",
       },
       {
-        name: "Trackside Reuben",
-        price: "$13.00",
-        description: "Corned beef, sauerkraut, Swiss, Russian dressing, rye, pickle.",
+        name: "Western",
+        price: "Ask",
+        description:
+          "Ham, green peppers, onions, mushrooms, and American cheese.",
       },
       {
-        name: "Club Car Club",
-        price: "$13.50",
-        description: "Turkey, bacon, lettuce, tomato, mayo, toasted triple-decker.",
+        name: "Denver",
+        price: "Ask",
+        description:
+          "Bacon, green peppers, onions, mushrooms, and American cheese.",
       },
       {
-        name: "Grilled Cheese & Tomato",
-        price: "$9.00",
-        description: "American on sourdough, cup of tomato soup on the side.",
-        tags: ["Vegetarian"],
+        name: "German",
+        price: "Ask",
+        description:
+          "Sausage, hash browns, green onions, sour cream, and American cheese.",
+      },
+      {
+        name: "Bacon Cheese Burger",
+        price: "Ask",
+        description:
+          "Bacon, ground beef, hash brown, and American cheese, folded into an omelet.",
+      },
+      {
+        name: "Mediterranean",
+        price: "Ask",
+        description: "Bacon, tomatoes, spinach, and feta.",
+      },
+      {
+        name: "Veggie",
+        price: "Ask",
+        description:
+          "Onions, green pepper, tomato, spinach, and mushroom.",
+        tags: ["No meat"],
+      },
+      {
+        name: "Ultimate",
+        price: "Ask",
+        description: "Six-egg omelet: farmers and western combo with a blend of cheese.",
+        tags: ["Six egg"],
+      },
+      {
+        name: "Mega Meat",
+        price: "Ask",
+        description:
+          "Six eggs, ham, bacon, sausage, hash browns, American, Swiss, and cheddar.",
+        tags: ["Six egg"],
       },
     ],
   },
   {
-    id: "plates",
-    label: "Burgers & Plates",
-    note: "Burgers come with fries or slaw. Sub a cup of chili for $1.50.",
+    id: "burgers",
+    label: "Burgers",
+    note: "Specialty 1/3 lb hand-pattied burgers, served with fries. Fresh patties daily.",
     items: [
       {
-        name: "Iron Horse Burger",
-        price: "$14.00",
+        name: "Bronco",
+        price: "Ask",
         description:
-          "Smash patty, grilled onions, diner sauce, American cheese, toasted bun.",
-        tags: ["Signature"],
+          "Bacon, pepper jack, haystack onions, and homemade BBQ sauce.",
+        tags: ["House"],
       },
       {
-        name: "Mushroom Swiss Burger",
-        price: "$14.50",
-        description: "Sautéed mushrooms, Swiss, garlic aioli.",
+        name: "Cowboy",
+        price: "Ask",
+        description:
+          "Grilled mushrooms, fried onions, bacon, pepper jack, homemade BBQ.",
       },
       {
-        name: "Open-Faced Hot Turkey",
-        price: "$15.00",
-        description: "Roast turkey, mashed potatoes, gravy, cranberry relish.",
+        name: "BOB",
+        price: "Ask",
+        description:
+          "Bacon, American cheese, fried egg, hash browns, and mayo.",
       },
       {
-        name: "Meatloaf Plate",
-        price: "$14.50",
-        description: "House meatloaf, mashed potatoes, gravy, and green beans.",
+        name: "Popper",
+        price: "Ask",
+        description:
+          "Jalapeño and cream cheese with homemade sriracha strawberry jam sauce.",
       },
       {
-        name: "Coal Car Chili Bowl",
-        price: "$9.50",
-        description: "Slow pot chili, cheddar, onion, saltines. Add a dog for $3.",
+        name: "Fire House",
+        price: "Ask",
+        description: "Jalapeños, pepper jack, and zesty mayo.",
+      },
+      {
+        name: "BLT Burger",
+        price: "Ask",
+        description: "Bacon, lettuce, tomato, and mayo on a burger.",
+      },
+      {
+        name: "Pilot",
+        price: "Ask",
+        description: "American cheese, bacon, ketchup, mustard, pickle, and onion.",
+      },
+      {
+        name: "Blue",
+        price: "Ask",
+        description: "Bacon, bleu cheese, lettuce, tomato, and mayo.",
+      },
+      {
+        name: "Olive",
+        price: "Ask",
+        description: "Olives, Swiss cheese, and mayo.",
+      },
+      {
+        name: "Patty Melt",
+        price: "Ask",
+        description: "Swiss cheese and fried onions on homemade rye.",
+      },
+      {
+        name: "1/4 lb Single or Double",
+        price: "Ask",
+        description:
+          "Classic diner burger with chips and a pickle. Make it deluxe with lettuce, tomato, and mayo.",
+      },
+    ],
+  },
+  {
+    id: "sandwiches",
+    label: "Sandwiches & platters",
+    note: "Most sandwiches come with fries or chips. Make any sandwich a wrap. All-you-can-eat beer-battered fish is market price.",
+    items: [
+      {
+        name: "Crispy Chicken",
+        price: "Ask",
+        description:
+          "Crispy chicken breast, cheddar, lettuce, tomato, and mayo on a bun, with fries.",
+      },
+      {
+        name: "Reuben",
+        price: "Ask",
+        description:
+          "Corned beef, Swiss, sauerkraut, and thousand island on rye, with fries.",
+      },
+      {
+        name: "The Boss",
+        price: "Ask",
+        description:
+          "Corned beef, turkey, American, Swiss, lettuce, pickles, and fire-house sauce on a grilled bun.",
+      },
+      {
+        name: "Philly Steak",
+        price: "Ask",
+        description:
+          "Rib steak, green peppers, onions, and Swiss on a sub, with fries.",
+      },
+      {
+        name: "Pulled Pork",
+        price: "Ask",
+        description:
+          "Slow-cooked pork, homemade barbecue, haystack onions, with fries.",
+      },
+      {
+        name: "Beer Battered Fish Sandwich",
+        price: "Ask",
+        description:
+          "Famous beer-battered fish, tartar, lettuce, and tomato on a grilled bun.",
+      },
+      {
+        name: "Club",
+        price: "Ask",
+        description:
+          "Turkey, bacon, ham, Swiss, American, lettuce, tomato, and mayo on toasted homemade white.",
+      },
+      {
+        name: "The Boss Lady",
+        price: "Ask",
+        description: "BLT on wheat with a fried egg, served with fries.",
+      },
+      {
+        name: "Hot Turkey or Roast Beef",
+        price: "Ask",
+        description: "On Texas toast, topped with gravy.",
+      },
+      {
+        name: "Home Style Meat Loaf",
+        price: "Ask",
+        description:
+          "Old-fashioned homemade, with coleslaw and mashed potatoes or house fries.",
+      },
+      {
+        name: "Beer Battered Fish",
+        price: "Ask",
+        description:
+          "Two-piece or three-piece. All you can eat at market price, with fries and slaw.",
+        tags: ["Market"],
       },
     ],
   },
   {
     id: "sides",
-    label: "Sides",
+    label: "Ala carte & sides",
+    note: "Kingsley window prices for the breakfast extras. Other sides, ask the grill.",
     items: [
-      { name: "Hash Browns", price: "$3.50", description: "Crisp edges. Always." },
-      { name: "Hand-Cut Fries", price: "$3.75", description: "Salted in the window." },
-      { name: "Mashed Potatoes & Gravy", price: "$3.75", description: "Real potatoes." },
-      { name: "Side Salad", price: "$4.00", description: "House ranch or Italian." },
-      { name: "Cup of Chili", price: "$4.50", description: "Same pot as the bowl." },
-      { name: "Bacon or Sausage", price: "$3.50", description: "Three strips or two links." },
+      {
+        name: "2 Eggs and Toast",
+        price: "$7",
+        description: "Just the eggs and toast.",
+      },
+      {
+        name: "Breakfast Meats",
+        price: "$5",
+        description: "Bacon, sausage, or ham on the side.",
+      },
+      {
+        name: "Corned Beef Hash",
+        price: "$9",
+        description: "Homemade hash, ala carte.",
+      },
+      {
+        name: "Toast, Fries, or Hash Browns",
+        price: "$3",
+        description: "The usual sides.",
+      },
+      {
+        name: "Oatmeal",
+        price: "$6",
+        description: "A bowl when the skillet is too much.",
+      },
+      {
+        name: "1/2 Biscuits & Gravy",
+        price: "$7",
+        description: "Half order of biscuits and sausage gravy.",
+      },
+      {
+        name: "English Muffin",
+        price: "Ask",
+        description: "Toasted, ready for butter or an egg.",
+      },
+      {
+        name: "House Fries or Waffle Fries",
+        price: "Ask",
+        description: "Hand-cut house fries or waffle fries.",
+      },
+      {
+        name: "Onion Rings",
+        price: "Ask",
+        description: "Half pound, beer battered.",
+      },
     ],
   },
   {
     id: "sweets",
-    label: "Pie & Sweets",
+    label: "Cakes, coffee & shakes",
+    note: "Homemade pancakes, hand-dipped ice cream, and a cup that does not quit. Kingsley has the larger coffee and ice cream.",
     items: [
       {
-        name: "Chocolate Cream Pie",
-        price: "$5.50",
-        description: "Deep chocolate, whipped cream, chocolate shavings.",
-        tags: ["Don’t skip this"],
+        name: "Homemade Pancakes",
+        price: "Ask",
+        description:
+          "One cake or two. Blueberry and chocolate chip on the board too.",
+        tags: ["Famous"],
       },
       {
-        name: "Apple Crumb Pie",
-        price: "$5.00",
-        description: "Cinnamon apples, brown sugar crumb. Warm it up if you want.",
+        name: "French Toast",
+        price: "Ask",
+        description: "Classic, or cinnamon-roll French toast.",
       },
       {
-        name: "Banana Cream",
-        price: "$5.00",
-        description: "Vanilla custard, sliced banana, toasted coconut.",
+        name: "Grilled Cinnamon Roll",
+        price: "Ask",
+        description: "On the breakfast board and the dessert board.",
       },
       {
-        name: "Sundae",
-        price: "$4.50",
-        description: "Vanilla, hot fudge or butterscotch, cherry. Obviously.",
-      },
-    ],
-  },
-  {
-    id: "drinks",
-    label: "Coffee & Fountain",
-    items: [
-      {
-        name: "Diner Coffee",
-        price: "$2.50",
-        description: "Bottomless. We mean it.",
+        name: "Malts & Shakes",
+        price: "Ask",
+        description:
+          "Chocolate, vanilla, cherry, strawberry, Oreo, peanut butter, banana, and more. Thick enough for two straws.",
       },
       {
-        name: "Hot Tea",
-        price: "$2.50",
-        description: "Black, green, or chamomile.",
+        name: "Pie of the Day",
+        price: "Ask",
+        description: "Ask the window what came out of the oven.",
       },
       {
-        name: "Fountain Soda",
-        price: "$2.75",
-        description: "Coke, Diet, Sprite, root beer, lemonade.",
-      },
-      {
-        name: "Chocolate Milkshake",
-        price: "$5.50",
-        description: "Thick enough for two straws.",
-      },
-      {
-        name: "Orange Juice",
-        price: "$3.25",
-        description: "The bright stuff. Small or large.",
+        name: "Coffee",
+        price: "Ask",
+        description: "Drip, and plenty of it. Larger cup at Kingsley.",
       },
     ],
   },
@@ -292,7 +530,7 @@ export const family = {
     {
       name: "Kingsley",
       role: "413 W Main Street",
-      note: "Breakfast and burgers on Main Street, Wednesday through Sunday.",
+      note: "Breakfast and burgers on Main Street, Wednesday through Sunday. Drive-through when you are in a hurry.",
     },
     {
       name: "Feed the Kids",

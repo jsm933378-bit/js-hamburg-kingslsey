@@ -32,15 +32,26 @@ export default function AboutPage() {
           {family.story.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          <Link
-            href="/menu"
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "mt-2 h-11 rounded-sm px-5 font-heading tracking-[0.16em]"
-            )}
-          >
-            EAT WITH US
-          </Link>
+          <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/menu"
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "h-11 rounded-sm px-5 font-heading tracking-[0.16em]"
+              )}
+            >
+              EAT WITH US
+            </Link>
+            <Link
+              href="/visit"
+              className={cn(
+                buttonVariants({ variant: "outline", size: "lg" }),
+                "h-11 rounded-sm border-primary/50 px-5 font-heading tracking-[0.16em] text-cream"
+              )}
+            >
+              FIND US
+            </Link>
+          </div>
         </div>
 
         <ol className="relative space-y-0 rounded-md border border-primary/20 bg-black/55 py-6 pr-6 pl-8 backdrop-blur-[2px] sm:py-8 sm:pr-8 sm:pl-10">
